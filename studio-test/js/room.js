@@ -144,11 +144,28 @@
   }
 
   /* dressOpts: what to put on the form */
-  function renderRoom(dressOpts) {
+  // the curtain call: a shower of sparkles and rose petals around the dress
+  function showtime() {
+    var s = '<g class="burst">', seed = 7;
+    function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+    for (var i = 0; i < 16; i++) {
+      var x = 70 + rnd() * 250, y = 110 + rnd() * 260, sc = .45 + rnd() * .8;
+      s += star4(x.toFixed(1), y.toFixed(1), sc.toFixed(2), i % 4 ? '#fff8e8' : '#f3dea6', 'tw' + (i % 3 ? ' tw' + (i % 3 + 1) : ''));
+    }
+    var petal = 'M0,-7 C5,-5 6,3 0,8 C-6,3 -5,-5 0,-7 Z';
+    [[60, .9, 0], [120, .7, 1], [180, 1, 2], [240, .8, 3], [300, .9, 1], [340, .7, 2], [30, .8, 3], [270, .6, 0]].forEach(function (q, i) {
+      s += '<g transform="translate(' + q[0] + ',0) scale(' + q[1] + ')"><g class="feather petal f' + q[2] + '" style="animation-delay:-' + (i * 1.7).toFixed(1) + 's">' +
+        '<path d="' + petal + '" fill="' + (i % 2 ? '#f2b8c4' : '#e8a0b0') + '"/><path d="M0,-5 Q1,0 0,6" stroke="#fff" stroke-opacity=".5" stroke-width=".8" fill="none"/></g></g>';
+    });
+    return s + '</g>';
+  }
+
+  function renderRoom(dressOpts, isShowtime) {
     var s = '<svg class="room" viewBox="0 ' + TOP + ' ' + W + ' ' + (H - TOP) + '" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A stage with a moonlit lake backdrop and your dress on a dress form">';
     s += stageDefs() + backdrop() + floor() + spotlight();
     s += '<svg x="' + (195 - 150 * 0.94) + '" y="' + (458 - 400 * 0.94) + '" width="' + (300 * 0.94) + '" height="' + (420 * 0.94) + '" viewBox="0 0 300 420" overflow="visible">' +
       window.Atelier.dressMarkup(dressOpts) + '</svg>';
+    if (isShowtime) s += showtime();
     s += curtain(false) + curtain(true) + valance() + feathers();
     s += '<g class="dress-sparkles">' + star4(128, 190, .8, '#fff8e8', 'tw') + star4(262, 300, .7, '#fff8e8', 'tw tw2') + star4(250, 186, .55, '#fff8e8', 'tw tw3') + '</g>';
     return s + '</svg>';
