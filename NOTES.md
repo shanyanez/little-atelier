@@ -50,12 +50,18 @@
   the left and the vanity on the right; the page stays light even when a
   browser's dark mode is on.
 
+- **Step 1d (mix and match)**: a "which part" row (Whole dress, Bodice,
+  Sleeves, Skirt) on the Polish and Prints tabs, so every part can have its
+  own polish and print. New Prints tab with fabric squares: Plain, Gingham,
+  Polka Dots, Hearts, Candy Stripe, Starry. Prints are white on most colors
+  and a deeper tone on very light ones (Pearl, Butter...). Prints live in
+  `PRINTS` in `dress.js`; one small tile each.
+
 ## Next
-1. Hear what Nez thinks of the new look and adjust.
-2. Different polish per part (bodice / sleeves / skirt).
-3. Prints: gingham, polka dots, stripes, hearts, leopard?
-4. Quick automatic cutting + sewing animations between steps.
-5. Decorating: first trims (lace hem, pearls, a bow, rhinestones), Neat mode
+1. More prints (leopard? cherries? florals, damask from the plan).
+2. A "mix your own" polish jar for custom colors.
+3. Quick automatic cutting + sewing animations between steps.
+4. Decorating: first trims (lace hem, pearls, a bow, rhinestones), Neat mode
    first, with undo.
-6. "See it twirl" finish moment + save to scrapbook.
-7. Soft sounds and a mute button.
+5. "See it twirl" finish moment + save to scrapbook.
+6. Soft sounds and a mute button.

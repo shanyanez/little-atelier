@@ -119,7 +119,7 @@ body {
   z-index: 2;
 }
 
-.tabs { display: flex; gap: 7px; margin-bottom: 10px; }
+.tabs { display: flex; gap: 5px; margin-bottom: 10px; }
 .tab {
   flex: 1;
   min-height: 50px;
@@ -128,7 +128,7 @@ body {
   align-items: center;
   justify-content: center;
   gap: 1px;
-  font: 600 12.5px var(--round);
+  font: 600 12px var(--round);
   color: var(--deep);
   border: 0;
   border-radius: 16px;
@@ -223,13 +223,73 @@ body {
 .pop { animation: pop .4s cubic-bezier(.3, 1.6, .5, 1); }
 @keyframes pop { 0% { transform: scale(.85); } 100% { transform: scale(1.06); } }
 
+/* which part gets the polish / print */
+.targets {
+  display: flex;
+  gap: 5px;
+  padding: 8px 8px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.target {
+  flex: 1 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 32px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 99px;
+  background: #fff;
+  color: var(--deep);
+  font: 600 12px var(--round);
+  box-shadow: 0 2px 0 #f3b5d1;
+  cursor: pointer;
+}
+.target svg { width: 13px; height: 13px; fill: var(--pink); }
+.target.on { background: var(--hot); color: #fff; box-shadow: 0 2px 0 var(--deep); }
+.target.on svg { fill: #fff; }
+
+/* fabric squares for prints */
+.prints {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px 6px;
+  padding: 6px 10px;
+  height: calc(100% - 40px);
+  align-content: center;
+}
+.swatch {
+  border: 0;
+  background: none;
+  padding: 2px 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transform: rotate(var(--tilt));
+}
+.swatch .art {
+  width: 52px;
+  height: 52px;
+  filter:
+    drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff)
+    drop-shadow(0 3px 4px rgba(168, 50, 108, .3));
+}
+.swatch .art svg { width: 100%; height: 100%; display: block; }
+.swatch .name { font: 600 11.5px var(--round); color: var(--deep); }
+.swatch.on { transform: rotate(0) scale(1.08); }
+.swatch.on .name { color: #fff; background: var(--hot); border-radius: 99px; padding: 0 8px; }
+
 /* nail polish shelf */
 .polish {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  gap: 4px 2px;
-  padding: 10px 6px;
-  height: 100%;
+  gap: 0 2px;
+  padding: 4px 6px;
+  height: calc(100% - 40px);
   align-content: center;
 }
 .bottle {
@@ -243,7 +303,7 @@ body {
   gap: 3px;
   transition: transform .2s;
 }
-.bottle svg { width: 34px; height: 56px; filter: drop-shadow(0 3px 3px rgba(168, 50, 108, .25)); }
+.bottle svg { width: 30px; height: 48px; filter: drop-shadow(0 3px 3px rgba(168, 50, 108, .25)); }
 .bottle span { font: 600 10.5px/1.15 var(--round); color: var(--deep); text-align: center; min-height: 2.3em; }
 .bottle.on { transform: translateY(-5px); }
 .bottle.on svg { filter: drop-shadow(0 0 0 #fff) drop-shadow(0 0 6px #fff) drop-shadow(0 6px 6px rgba(168, 50, 108, .35)); }
@@ -274,6 +334,9 @@ body {
   .polish { grid-template-columns: repeat(4, 1fr); gap: 14px 4px; }
   .bottle svg { width: 40px; height: 66px; }
   .bottle span { font-size: 12px; }
+  .polish, .prints { height: auto; padding-top: 18px; }
+  .swatch .art { width: 70px; height: 70px; }
+  .prints { gap: 14px 6px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

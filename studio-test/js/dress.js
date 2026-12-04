@@ -87,6 +87,30 @@
     ]
   };
 
+  // Prints are drawn on top of the polish colour, in a soft tone of it.
+  // Each is one small tile that repeats; `ink` is the print colour.
+  var PRINTS = [
+    { id: 'plain', name: 'Plain' },
+    { id: 'gingham', name: 'Gingham', size: 12, tile: function (ink) {
+      return '<rect width="6" height="12" fill="' + ink + '" opacity=".32"/><rect width="12" height="6" fill="' + ink + '" opacity=".32"/>';
+    } },
+    { id: 'dots', name: 'Polka Dots', size: 12, tile: function (ink) {
+      return '<circle cx="3" cy="3" r="1.9" fill="' + ink + '" opacity=".85"/><circle cx="9" cy="9" r="1.9" fill="' + ink + '" opacity=".85"/>';
+    } },
+    { id: 'hearts', name: 'Hearts', size: 16, tile: function (ink) {
+      return '<path transform="translate(5,5) scale(.5)" d="M0,-1.5 C-2,-4.5 -6,-3 -6,.5 C-6,3.5 -2.5,5.5 0,7.5 C2.5,5.5 6,3.5 6,.5 C6,-3 2,-4.5 0,-1.5Z" fill="' + ink + '" opacity=".85"/>' +
+        '<path transform="translate(13,13) scale(.5)" d="M0,-1.5 C-2,-4.5 -6,-3 -6,.5 C-6,3.5 -2.5,5.5 0,7.5 C2.5,5.5 6,3.5 6,.5 C6,-3 2,-4.5 0,-1.5Z" fill="' + ink + '" opacity=".85"/>';
+    } },
+    { id: 'stripes', name: 'Candy Stripe', size: 10, tile: function (ink) {
+      return '<rect width="4" height="10" fill="' + ink + '" opacity=".5"/>';
+    } },
+    { id: 'stars', name: 'Starry', size: 18, tile: function () {
+      return '<path transform="translate(5,5) scale(.5)" d="M0,-6 Q1,-1 6,0 Q1,1 0,6 Q-1,1 -6,0 Q-1,-1 0,-6Z" fill="#fff6c9"/>' +
+        '<path transform="translate(13,13) scale(.32)" d="M0,-6 Q1,-1 6,0 Q1,1 0,6 Q-1,1 -6,0 Q-1,-1 0,-6Z" fill="#ffffff"/>' +
+        '<circle cx="14" cy="4" r=".8" fill="#fff"/>';
+    } }
+  ];
+
   // ---- colour helpers ----
   function hexToRgb(h) {
     h = h.replace('#', '');
@@ -103,6 +127,20 @@
   function colorHex(id) {
     for (var i = 0; i < COLORS.length; i++) if (COLORS[i].id === id) return COLORS[i].hex;
     return COLORS[0].hex;
+  }
+  // white prints on most colours, a deeper tone on very light ones
+  function inkFor(hex) {
+    var c = hexToRgb(hex), lum = (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) / 255;
+    return lum > 0.82 ? dark(hex, 0.3) : '#ffffff';
+  }
+  function findPrint(id) {
+    for (var i = 0; i < PRINTS.length; i++) if (PRINTS[i].id === id) return PRINTS[i];
+    return PRINTS[0];
+  }
+  function printFill(printId, hex, pid) {
+    var pr = findPrint(printId);
+    if (!pr.tile) return '';
+    return '<pattern id="' + pid + '" width="' + pr.size + '" height="' + pr.size + '" patternUnits="userSpaceOnUse">' + pr.tile(inkFor(hex)) + '</pattern>';
   }
   function find(part, id) {
     var list = PIECES[part];
@@ -141,12 +179,14 @@
     '</defs>';
   }
 
-  function drawPiece(piece, hex, p, mirror, key) {
+  function drawPiece(piece, hex, p, mirror, key, printId) {
     var t = mirror ? ' transform="translate(300,0) scale(-1,1)"' : '';
     var clip = p + key + (mirror ? 'M' : '');
     var s = '<g' + t + '>';
     s += '<clipPath id="' + clip + '"><path d="' + piece.shape + '"/></clipPath>';
     s += '<path d="' + piece.shape + '" fill="' + hex + '"/>';
+    var pat = printFill(printId, hex, clip + 'pr');
+    if (pat) s += '<defs>' + pat + '</defs><path d="' + piece.shape + '" fill="url(#' + clip + 'pr)"/>';
     s += '<g clip-path="url(#' + clip + ')">';
     s += '<path d="' + piece.shape + '" fill="url(#' + p + (mirror ? 'sheenM' : 'sheen') + ')"/>';
     // folds: a soft shadow band with a bright satin highlight beside it
@@ -195,8 +235,9 @@
   }
 
   function parts(opts) {
-    var c = opts.colors || {};
+    var c = opts.colors || {}, pr = opts.prints || {};
     return {
+      prB: pr.bodice, prS: pr.sleeves, prK: pr.skirt,
       hexB: colorHex(c.bodice || opts.color),
       hexS: colorHex(c.sleeves || opts.color),
       hexK: colorHex(c.skirt || opts.color),
@@ -212,9 +253,9 @@
     var x = parts(opts);
     var s = defs(p) + drawForm(p);
     s += '<g class="dress" filter="url(#' + p + 'drop)">';
-    s += drawPiece(x.skirt, x.hexK, p, false, 'k');
-    s += drawPiece(x.sleeves, x.hexS, p, false, 's') + drawPiece(x.sleeves, x.hexS, p, true, 's');
-    s += drawPiece(x.bodice, x.hexB, p, false, 'b');
+    s += drawPiece(x.skirt, x.hexK, p, false, 'k', x.prK);
+    s += drawPiece(x.sleeves, x.hexS, p, false, 's', x.prS) + drawPiece(x.sleeves, x.hexS, p, true, 's', x.prS);
+    s += drawPiece(x.bodice, x.hexB, p, false, 'b', x.prB);
     if (x.bodice.lacing) s += drawLacing(x.hexB);
     s += '</g>';
     if (opts.showJoins) {
@@ -236,18 +277,33 @@
   }
 
   /* A single piece on its own, cropped tight: used for the sticker choices. */
-  function renderPiece(part, id, colorId) {
+  function renderPiece(part, id, colorId, printId) {
     var p = 'd' + (uid++) + '_';
     var piece = find(part, id), hex = colorHex(colorId);
     var s = '<svg viewBox="' + piece.box + '" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' + defs(p);
-    s += drawPiece(piece, hex, p, false, 'x');
+    s += drawPiece(piece, hex, p, false, 'x', printId);
     if (piece.lacing) s += drawLacing(hex);
     return s + '</svg>';
+  }
+
+  /* A little fabric square showing a print in a colour (for the Prints tab). */
+  function renderSwatch(printId, colorId) {
+    var p = 'd' + (uid++) + '_', hex = colorHex(colorId);
+    var shape = 'M6,4 L54,4 Q58,4 58,8 L58,52 Q58,56 54,56 L6,56 Q2,56 2,52 L2,8 Q2,4 6,4 Z';
+    var pat = printFill(printId, hex, p + 'pr');
+    return '<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+      '<defs>' + pat + '<linearGradient id="' + p + 'g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#4a1838" stop-opacity=".2"/></linearGradient></defs>' +
+      '<path d="' + shape + '" fill="' + hex + '"/>' +
+      (pat ? '<path d="' + shape + '" fill="url(#' + p + 'pr)"/>' : '') +
+      '<path d="' + shape + '" fill="url(#' + p + 'g)"/>' +
+      '<path d="M8,9 L52,9" stroke="#fff" stroke-opacity=".7" stroke-dasharray="3 2.4"/>' +
+      '</svg>';
   }
 
   window.Atelier = {
     PIECES: PIECES, COLORS: COLORS, JOINS: JOINS,
     renderDress: renderDress, renderPiece: renderPiece, dressMarkup: dressMarkup,
+    PRINTS: PRINTS, renderSwatch: renderSwatch,
     colorHex: colorHex, dark: dark, light: light
   };
 })();
