@@ -9,46 +9,46 @@
   <title>The Little Atelier</title>
   <link rel="preload" href="fonts/cormorant-garamond-latin-600-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/jost-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=15">
+  <link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
   <main class="app">
     <section class="stage">
       <div id="room"></div>
       <button class="shoes" id="openBook" aria-label="Open the wardrobe">
-<svg viewBox="0 0 110 76" aria-hidden="true">
+<svg viewBox="26 0 64 84" aria-hidden="true">
         <defs>
-        <linearGradient id="ps_satin" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e7aeb7"/><stop offset=".32" stop-color="#f9dcdd"/><stop offset=".52" stop-color="#fff2f1"/><stop offset=".8" stop-color="#f4cdd1"/><stop offset="1" stop-color="#e3a6b0"/></linearGradient>
-        <radialGradient id="ps_lining" cx=".5" cy=".7" r=".7"><stop offset="0" stop-color="#f3c9cd"/><stop offset="1" stop-color="#c0808d"/></radialGradient>
-        <linearGradient id="ps_ribbon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8d7da"/><stop offset="1" stop-color="#eab3bb"/></linearGradient>
+        <linearGradient id="ps_satin" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e3a6b0"/><stop offset=".3" stop-color="#f7d6d8"/><stop offset=".55" stop-color="#fff2f1"/><stop offset=".85" stop-color="#f1c4c9"/><stop offset="1" stop-color="#df9faa"/></linearGradient>
+        <linearGradient id="ps_ribbon" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#eab3bb"/><stop offset=".5" stop-color="#fbe0e2"/><stop offset="1" stop-color="#e7aab3"/></linearGradient>
+        <!-- one shoe standing on pointe, toe at (0,0), front facing right -->
         <g id="ps_shoe">
-        <path d="M6.5,5 Q12,-.5 17.5,5 C22,15 24,28 24,41 C24,55 18.5,63 12,63 C5.5,63 0,55 0,41 C0,28 2,15 6.5,5 Z" fill="url(#ps_satin)"/>
-        <path d="M6.5,5 Q12,-.5 17.5,5 C22,15 24,28 24,41 C24,55 18.5,63 12,63 C5.5,63 0,55 0,41 C0,28 2,15 6.5,5 Z" fill="none" stroke="#d797a2" stroke-width=".7"/>
-        <path d="M5.5,10.5 Q12,7 18.5,10.5" fill="none" stroke="#d797a2" stroke-width=".7"/>
-        <ellipse cx="12" cy="46" rx="8.2" ry="14" fill="url(#ps_lining)"/>
-        <ellipse cx="12" cy="46" rx="8.2" ry="14" fill="none" stroke="#fff4f3" stroke-width="1.6"/>
-        <path d="M8.5,9 C7.5,16 7.5,24 8.5,30" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="1.8" stroke-linecap="round"/>
-        <!-- the little drawstring bow -->
-        <path d="M12,32.5 C8.5,29 5.5,31 7,33.5 C8,35 10.5,34 12,32.5 C13.5,34 16,35 17,33.5 C18.5,31 15.5,29 12,32.5 Z" fill="#e48c9c"/>
-        <circle cx="12" cy="32.6" r="1.3" fill="#f7b9c3"/>
-        <path d="M11.4,33.5 L10,37.5 M12.6,33.5 L14,37.5" stroke="#e48c9c" stroke-width=".9" stroke-linecap="round"/>
+        <!-- ribbons crossing up an invisible ankle, tied in a bow -->
+        <path d="M-6,-35 C2,-41 5,-47 -1,-53 C-6,-58 -3,-63 1,-66" fill="none" stroke="url(#ps_ribbon)" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M3,-28 C-4,-38 -8,-46 -2,-52 C3,-57 1,-62 -3,-66" fill="none" stroke="url(#ps_ribbon)" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M-1,-66 C-8,-73 -13,-68 -8,-64 Z M-1,-66 C6,-73 11,-68 6,-64 Z" fill="#f2bcc4" stroke="#e7aab3" stroke-width=".8"/>
+        <path d="M-2,-65 L-6,-58 M0,-65 L4,-59" stroke="#eab3bb" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="-1" cy="-66" r="1.6" fill="#e48c9c"/>
+        <!-- the shoe: flat platform on the floor, vamp in front, arched sole behind, heel up top -->
+        <path d="M-3.6,0 L3.6,0 C5,-7 5.8,-15 5.4,-25 L-9.5,-40 C-12.5,-30 -10,-14 -3.6,0 Z" fill="url(#ps_satin)" stroke="#d797a2" stroke-width=".7"/>
+        <path d="M-3.6,0 L3.6,0 L3.3,1.5 L-3.3,1.5 Z" fill="#c98a95"/>
+        <path d="M-3.2,-5 Q0.5,-7 4.4,-5.5" fill="none" stroke="#d797a2" stroke-width=".6"/>
+        <path d="M5.4,-25 Q-3,-30 -9.5,-40 Q-.5,-36 5.4,-25 Z" fill="#c0808d"/>
+        <path d="M5.4,-25 Q-3,-30 -9.5,-40" fill="none" stroke="#fff4f3" stroke-width="1.2"/>
+        <path d="M-7.5,-30 C-8.5,-22 -6.5,-13 -3,-6" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M2.8,-6 C3.8,-12 4.2,-17 4,-22" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1" stroke-linecap="round"/>
+        <!-- tiny drawstring bow at the front -->
+        <path d="M5.2,-25.5 C8,-28.5 9.6,-25.6 7.4,-24.6 C9,-22.6 7,-21.2 5.2,-24 Z" fill="#e48c9c"/>
         </g>
         </defs>
-        <ellipse cx="55" cy="68" rx="44" ry="6" fill="#3d1c2a" opacity=".2"/>
-        <!-- ribbons: each swings from where it is sewn to the shoe -->
-        <g class="rib rib1"><path d="M33,49 C24,52 18,48 12,54 C7,59 11,66 19,64 C25,62 22,57 18,59" fill="none" stroke="url(#ps_ribbon)" stroke-width="3.2" stroke-linecap="round"/><path d="M33,49 C24,52 18,48 12,54" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width=".9"/></g>
-        <g class="rib rib2"><path d="M44,50 C42,58 36,62 40,68 C43,72 50,69 48,65" fill="none" stroke="url(#ps_ribbon)" stroke-width="3" stroke-linecap="round"/></g>
-        <g class="rib rib3"><path d="M66,48 C70,58 76,60 82,63 C89,66 97,62 94,56 C92,52 86,55 88,58" fill="none" stroke="url(#ps_ribbon)" stroke-width="3.2" stroke-linecap="round"/><path d="M66,48 C70,58 76,60 82,63" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width=".9"/></g>
-        <g class="rib rib4"><path d="M77,46 C86,44 92,40 99,44 C104,47 101,53 97,51" fill="none" stroke="url(#ps_ribbon)" stroke-width="3" stroke-linecap="round"/></g>
-        <use href="#ps_shoe" transform="translate(27,6) rotate(-20 12 32)"/>
-        <use href="#ps_shoe" transform="translate(57,4) rotate(18 12 32)"/>
-        <!-- a tiny sparkle on the satin -->
-        <path class="glint" d="M44,14 Q44.6,16.4 47,17 Q44.6,17.6 44,20 Q43.4,17.6 41,17 Q43.4,16.4 44,14 Z" fill="#fff"/>
+        <ellipse class="ps-shadow" cx="55" cy="78" rx="30" ry="4" fill="#3d1c2a" opacity=".22"/>
+        <g class="ps-pair"><g transform="translate(46,77)"><g class="ps-step ps-a"><use href="#ps_shoe"/></g></g>
+        <g transform="translate(68,75)"><g class="ps-step ps-b"><use href="#ps_shoe"/></g></g></g>
+        <path class="glint" d="M84,22 Q84.6,24.4 87,25 Q84.6,25.6 84,28 Q83.4,25.6 81,25 Q83.4,24.4 84,22 Z" fill="#fff"/>
         </svg>
         <span class="tag">Wardrobe</span>
       </button>
       <button class="pull" id="finish" aria-label="Curtain call: pull the cord">
-        <span class="cord">
+        <span class="cord"><span class="hop">
           <span class="rope"></span>
           <svg class="tassel" viewBox="0 0 40 78" aria-hidden="true">
             <defs>
@@ -64,7 +64,7 @@
             <path d="M13,31.5 L27,31.5" stroke="#f3dea6" stroke-width="1" stroke-dasharray="1.5 1.5"/>
           </svg>
           <span class="tag">Curtain call</span>
-        </span>
+        </span></span>
       </button>
       <div class="side-tools">
         <div class="tool-group" role="group" aria-label="Undo and redo">
@@ -120,7 +120,10 @@
         <div class="hangers" id="pages"></div>
         <button class="nudge prev" id="railPrev" aria-label="Slide the rail left">&lsaquo;</button>
         <button class="nudge next" id="railNext" aria-label="Slide the rail right">&rsaquo;</button>
-        <div class="shelf"><div class="paints" id="paints" role="group" aria-label="Paint the wardrobe"></div></div>
+        <div class="shelf">
+          <div class="paint-part" role="group" aria-label="Which part to paint"><button class="on" data-part="outside" aria-pressed="true">Outside</button><span aria-hidden="true">&middot;</span><button data-part="inside" aria-pressed="false">Inside</button></div>
+          <div class="paints" id="paints" role="group" aria-label="Paint the wardrobe"></div>
+        </div>
         <button class="door l" aria-label="Close the doors and go back to the stage"><span class="knob"></span></button>
         <button class="door r" id="closeBook" aria-label="Close the doors and go back to the stage"><span class="knob"></span></button>
         <button class="door-tag" tabindex="-1" aria-hidden="true">To the stage</button>
@@ -144,9 +147,9 @@
 
   <div class="drapes" id="drapes" aria-hidden="true"><div class="drape l"></div><div class="drape r"></div></div>
 
-  <script src="js/dress.js?v=15"></script>
-  <script src="js/room.js?v=15"></script>
-  <script src="js/zoom.js?v=15"></script>
-  <script src="js/app.js?v=15"></script>
+  <script src="js/dress.js?v=16"></script>
+  <script src="js/room.js?v=16"></script>
+  <script src="js/zoom.js?v=16"></script>
+  <script src="js/app.js?v=16"></script>
 </body>
 </html>

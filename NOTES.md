@@ -123,6 +123,16 @@
   Blue, Plum), remembered in `atelier.wardrobe.v1`. Cuter pointe shoes (little
   satin bows, curly ribbons, a sparkle): the ribbons twirl on hover and when
   tapped. The curtain-call tassel bounces on hover.
+- **Step 1k (dancing shoes, inside paint, phone curtain call)**: the pointe
+  shoes now stand on their toes with crossed ribbons tied in bows; on hover
+  or tap they do little steps on pointe (a bourree) before the curtains
+  close. The tassel's bounce now really shows (it had been hidden behind
+  the sway animation) and also happens when it is touched. The wardrobe has
+  "Outside / Inside" on the shelf: paint the wood and the velvet lining
+  separately (lining: Rose, Blush, Cream, Lilac, Lake Blue, Plum). On phones
+  the menu disappears while the curtain is down, so the curtain call fills
+  the screen, and slides back up after "Keep designing"; tall stages get
+  velvet above the valance and the curtain rises fully out of sight.
 - Tried other art styles (ink & cel, watercolor sketch) in a test page; Nez
   preferred the current look, so the test was removed.
 
