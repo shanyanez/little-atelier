@@ -76,9 +76,87 @@
   change (pieces, colors, prints, trims), and is remembered between visits.
 - **Step 1f fix**: lace redrawn as real lace edging (woven band, round
   scallops, eyelet holes, picot dots). Quick taps no longer zoom the page on
-  phones (double-tap zoom off).
+  phones (double-tap zoom off). Pinch-zoom stays allowed (needed for
+  decorating on a phone).
 - Tried other art styles (ink & cel, watercolor sketch) in a test page; Nez
   preferred the current look, so the test was removed.
+
+## Brief checklist (from PLAN.md)
+
+### The vision
+- [x] Plays in a phone browser from one link, one finger (also laptop and iPad)
+- [x] Nothing can be failed; Undo for every change
+- [x] All visuals drawn in code
+- [x] A look of our own (now Swan Lake ballet theatre)
+- [ ] Most options for her favorites: fabric, color, decorating (started:
+      12 colors, 6 prints, 3 trims)
+
+### Two ways to play
+- [ ] Free making as its own mode (the studio works like it, but there is no
+      title screen to choose it from)
+- [ ] Story route: 4–6 customers, 2–3 requests each, letters and notes
+
+### Rating and rewards
+- [ ] Style labels on every piece, fabric and trim
+- [ ] 1–5 stars and a kind note for story dresses
+- [ ] Scrapbook of every finished dress
+- [ ] Rosette with a tiny stargazer lily for five-star dresses
+- [x] No money, shop or unlocks
+
+### The steps of making a dress
+- [ ] 1. Sketchbook: bodice 2 of ~5, sleeves 2 of ~6, skirt 3 of ~6,
+      neckline/collar 0 of ~5, extra layer (overskirt, petticoat, train) 0
+- [ ] 2. Fabric and color: 12 of ~30–40 colors; per-part color and print done;
+      prints 6 (florals and damask still to do); "mix your own" jar to do;
+      Stargazer swatch exists but not yet with its deeper rose center
+- [ ] 3. Cutting: automatic scissors animation; "Let me do it" later
+- [ ] 4. Sewing: automatic needle animation; "Let me do it" later
+- [ ] 5. Decorating: pearls, lace and satin bow done (Neat placement, Undo).
+      To do: buttons, cord, flowers, appliqué, stargazer lily appliqué,
+      Neat / Freestyle switch
+- [ ] 6. Finished: the dress sways and sparkles on the form
+
+### Screens
+- [ ] Title (Free Making, Story, Scrapbook)
+- [x] Sketchbook tabs with live preview (bodice, sleeves, skirt; neckline
+      and extra layer tabs still to come)
+- [x] Fabric shelf (colors and prints, which part gets which)
+- [ ] Cutting table
+- [ ] Sewing / dress form step
+- [x] Decorating drawer (Trims tab), Undo (Freestyle still to come)
+- [ ] Finished screen: backdrops (plain, gradient, starry night, own photo),
+      sway, save a picture, add to scrapbook
+- [ ] Scrapbook
+- [ ] Story letters
+
+### How it should look
+- [x] Flat front view, soft shading, shadow, shiny trims
+- [x] See-through layers (tutu net; more with overskirts later)
+- [ ] "Twirl": gentle sway-and-sparkle (only a small settle sway so far)
+
+### The "nothing looks awkward" rule
+- [x] Every piece meets at the same joining points
+- [x] Trims follow each piece's real edge and never float
+- [ ] Freestyle decorations can't leave the dress (Freestyle not built yet)
+- [x] Color shelf picked so colors go together
+- [x] Hidden "check every combo" page
+
+### Sound
+- [ ] Snip, sewing-machine hum, paper rustle, five-star chime; one mute button
+
+### Build order
+- [ ] 1. First playable: sketchbook, fabric and color, decorate done (in
+      part); still to do: quick cutting and sewing animations, see it sway,
+      save to scrapbook
+- [ ] 2. Finished screen: backdrops and save-a-picture
+- [ ] 3. "Let me do it" for cutting and sewing
+- [ ] 4. Story route
+- [ ] 5. Polish: more pieces, trims and prints; stargazer lily touches
+
+### Extras we added along the way
+- Laptop and iPad layout; stays light in browser dark mode; fits narrow
+  phones; quick taps don't zoom but pinch-zoom works; dress remembered
+  between visits; VS Code + Live Server setup for working on a laptop.
 
 ## Next
 1. More trims: rhinestones, gold cord, flowers, a stargazer lily appliqué,
