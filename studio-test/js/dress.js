@@ -310,19 +310,26 @@
     }).join('');
   }
 
-  // little scallops of lace hanging off the edge; up = true for necklines
+  // lace edging: a woven band along the edge with soft round scallops
+  // hanging off it, an eyelet in each scallop and a tiny picot dot on its tip.
+  // up = true for necklines (the lace peeks up out of the neckline).
   function laceOn(pts, up) {
-    var q = along(pts, 6), dir = up ? -1 : 1, d = 'M' + q[0][0].toFixed(1) + ',' + q[0][1].toFixed(1), holes = '';
+    var q = along(pts, 7), dir = up ? -1 : 1, h = 4.6;
+    var d = 'M' + q[0][0].toFixed(1) + ',' + q[0][1].toFixed(1), dots = '';
     for (var i = 0; i < q.length - 1; i++) {
       var a = q[i], b = q[i + 1], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
       var nx = -(b[1] - a[1]), ny = b[0] - a[0], nl = Math.hypot(nx, ny) || 1;
       nx /= nl; ny /= nl; if (ny * dir < 0) { nx = -nx; ny = -ny; }
-      d += ' Q' + (mx + nx * 9).toFixed(1) + ',' + (my + ny * 9).toFixed(1) + ' ' + b[0].toFixed(1) + ',' + b[1].toFixed(1);
-      holes += '<circle cx="' + (mx + nx * 3.2).toFixed(1) + '" cy="' + (my + ny * 3.2).toFixed(1) + '" r=".9" fill="#d8c6c2" opacity=".9"/>';
+      var k = h * 1.33;
+      d += ' C' + (a[0] + nx * k).toFixed(1) + ',' + (a[1] + ny * k).toFixed(1) + ' ' + (b[0] + nx * k).toFixed(1) + ',' + (b[1] + ny * k).toFixed(1) + ' ' + b[0].toFixed(1) + ',' + b[1].toFixed(1);
+      dots += '<circle cx="' + (mx + nx * h * 0.45).toFixed(1) + '" cy="' + (my + ny * h * 0.45).toFixed(1) + '" r="1.05" fill="#d9c9c9" fill-opacity=".85"/>';
+      dots += '<circle cx="' + (mx + nx * (h + 1.1)).toFixed(1) + '" cy="' + (my + ny * (h + 1.1)).toFixed(1) + '" r=".75" fill="#fffaf3"/>';
     }
     for (var j = q.length - 1; j >= 0; j--) d += ' L' + q[j][0].toFixed(1) + ',' + q[j][1].toFixed(1);
-    return '<path d="' + d + ' Z" fill="#fffaf3" fill-opacity=".95" stroke="#e2d2cb" stroke-width=".6" stroke-linejoin="round"/>' + holes +
-      '<polyline points="' + q.map(function (r) { return r[0].toFixed(1) + ',' + r[1].toFixed(1); }).join(' ') + '" fill="none" stroke="#efe4dc" stroke-width="1.6"/>';
+    var line = q.map(function (r) { return r[0].toFixed(1) + ',' + r[1].toFixed(1); }).join(' ');
+    return '<path d="' + d + ' Z" fill="#fffaf3" fill-opacity=".9" stroke="#e8dad3" stroke-width=".5" stroke-linejoin="round"/>' + dots +
+      '<polyline points="' + line + '" fill="none" stroke="#fbf3ea" stroke-width="3" stroke-linejoin="round"/>' +
+      '<polyline points="' + line + '" fill="none" stroke="#dccbc4" stroke-width=".7" stroke-dasharray="1.2 1.6"/>';
   }
 
   function bowAt(x, y, sc, color, p) {
