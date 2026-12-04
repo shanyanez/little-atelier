@@ -74,6 +74,9 @@
   on every piece in `dress.js`), so they never float. The bow is ivory, or
   dusty rose on very light bodices. Undo button on the stage undoes any
   change (pieces, colors, prints, trims), and is remembered between visits.
+- **Step 1f fix**: lace redrawn as real lace edging (woven band, round
+  scallops, eyelet holes, picot dots). Quick taps no longer zoom the page on
+  phones (double-tap zoom off).
 - Tried other art styles (ink & cel, watercolor sketch) in a test page; Nez
   preferred the current look, so the test was removed.
 
