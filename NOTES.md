@@ -8,6 +8,8 @@
   from anywhere).
 - **Publish** = copy everything in `studio-test/` to the top of the site
   (except `combos.html` stays test-only). Only when Nez says "publish".
+- Every update: bump the `?v=` number on the style and script links in the
+  HTML pages, so phones load the fresh files instead of old saved ones.
 - Work branch: `nez-studio`. Nez opens the pull request and merges with
   "Rebase and merge".
 
