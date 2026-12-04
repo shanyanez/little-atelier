@@ -8,33 +8,47 @@
   from anywhere).
 - **Publish** = copy everything in `studio-test/` to the top of the site
   (except `combos.html` stays test-only). Only when Nez says "publish".
+- Work branch: `nez-studio`. Nez opens the pull request and merges with
+  "Rebase and merge".
 
 ## Drawing rules (so nothing looks awkward)
-- One drawing box: 300 × 420. Every piece uses the same joining points:
-  shoulders (112,90)/(188,90), armholes (106,118)/(194,118),
+- One drawing box for the dress: 300 × 420. Every piece uses the same joining
+  points: shoulders (112,90)/(188,90), armholes (106,118)/(194,118),
   waist (124,172)/(176,172).
 - Sleeves are drawn once (left) and mirrored.
 - Draw order: dress form → skirt → sleeves → bodice.
+- Every piece gets satin shading: sheen, soft fold shadows + highlights, a rim
+  shadow, and dashed top-stitching.
 - All pieces live in `studio-test/js/dress.js`. Adding a piece = adding one
-  entry there; it shows up in the studio and on the combo page by itself.
+  entry there; it shows up in the studio, as a sticker, and on the combo page.
+- The room lives in `studio-test/js/room.js` (390 × 520 box; the dress form
+  stands on the rug at (195, 458)).
+- Fonts are stored in `studio-test/fonts/` (Pacifico for the title, Fredoka
+  for everything else; both free to use, licenses included).
 
 ## Done
-- **Step 1a (tiny first step)**
-  - Dress form on a stand, striped wallpaper, wooden floor, soft shadow.
-  - 2 bodices (Rounded, Laced), 2 sleeves (Puff, Bishop), 2 skirts (A-line, Full).
-  - 8 colors as thread spools (Stargazer, Rosewood, Sage, Dusk Blue, Plum,
-    Oat, Marigold, Ink). One color for the whole dress.
-  - Soft shading, fold lines and little dashed stitches on every piece.
-  - Small sway when a piece or color changes.
-  - Her dress is remembered on her phone between visits.
-  - Check-every-combo page: all 8 combos, any color, "mix colors per part",
-    "show joining points".
+- **Step 1a (tiny first step)**: dress form, 2 bodices, 2 sleeves, 2 skirts,
+  colors, check-every-combo page.
+- **Step 1b (new look)**: Y2K dream bedroom
+  - Room: heart-and-sparkle wallpaper, arched window with clouds and ruffled
+    curtains, bulb mirror, lava lamp (blobs float), marabou pouf, checkerboard
+    floor, fluffy rug, butterflies, twinkling sparkles.
+  - Glossy pink pedestal, velvet form, chrome pole, gold star on top.
+  - Satin dress with folds, shine and a soft shadow so it pops.
+  - Script title sign + "on Stargazer Lane" pill.
+  - Vanity drawer: chunky candy tabs (Bodice, Sleeves, Skirt, Polish).
+  - Pieces are die-cut stickers on a holographic sheet (Sweetie, Corset,
+    Bubble, Angel, Swing, Princess).
+  - Colors are 12 nail-polish bottles (Stargazer, Bubblegum, Dollhouse,
+    Cherry Gloss, Peach Fizz, Butter, Mint Chip, Baby Blue, Lilac Dream,
+    Pearl, Chrome, Midnight).
 
-## Next (rest of build-order step 1)
-1. Different color per part (bodice / sleeves / skirt) on the fabric shelf.
-2. A few prints (gingham, dots, stripes) as fabric.
-3. Quick automatic cutting + sewing animations between steps.
-4. Decorating drawer: first trims (lace along the hem, buttons, a bow), Neat
-   mode first, with undo.
-5. "See it sway" finish moment + save to scrapbook.
-6. Then: neckline tab and more pieces, Stargazer swatch with its rose center.
+## Next
+1. Hear what Nez thinks of the new look and adjust.
+2. Different polish per part (bodice / sleeves / skirt).
+3. Prints: gingham, polka dots, stripes, hearts, leopard?
+4. Quick automatic cutting + sewing animations between steps.
+5. Decorating: first trims (lace hem, pearls, a bow, rhinestones), Neat mode
+   first, with undo.
+6. "See it twirl" finish moment + save to scrapbook.
+7. Soft sounds and a mute button.

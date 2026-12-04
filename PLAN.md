@@ -6,8 +6,10 @@ usually play games. You make a dress step by step and end up with something
 pretty you're proud of. One dress takes about 20 minutes.
 - Plays in a phone browser from one link (no app). Everything works with one finger.
 - Nothing can be failed. Fiddly steps can be done automatically.
-- Vintage, handmade look: muted colors, stitched labels, paper pattern pieces,
-  thread spools, a cozy sewing room. Nothing neon or childish.
+- Y2K dream-bedroom look: a glossy pink room (checkerboard floor, heart
+  wallpaper, lava lamp, bulb mirror, fluffy rug), satin dresses with shine,
+  die-cut stickers, nail-polish bottles, sparkles. Whimsical and playful, never
+  bland or generic. Our own style: no real brand names, logos or dolls.
 - All visuals are drawn in code (no hand-drawn art needed).
 - Inspired by the *kind* of gameplay in Dressmaker, but all art, names,
   characters, story and screens are our own.
@@ -65,7 +67,8 @@ pretty you're proud of. One dress takes about 20 minutes.
   under the skirt, see-through layers and shiny trims, so it still feels rich.
 - "Twirl" = a gentle sway-and-sparkle animation.
 - What makes dresses look good: layers, trim along edges, one or two accent
-  colors repeated (gold, pearl), a plain dark backdrop to make the dress glow.
+  colors repeated (gold, pearl), a soft glow behind the dress so it pops off
+  the pink room.
 
 ## The "nothing looks awkward" rule
 - Every piece meets at the same joining points (same waistline, same shoulder
@@ -98,3 +101,4 @@ pretty you're proud of. One dress takes about 20 minutes.
 - Customer portraits.
 - Timers, failing, or losing work.
 - Anything that copies Dressmaker's art, names, characters, story or screens.
+- Any real toy or fashion brand's name, logo or characters.
