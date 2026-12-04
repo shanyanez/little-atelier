@@ -96,6 +96,13 @@
   dress; sparkles fly out and the skirt swings like real fabric (the bodice
   stays still, no more squashing). Code: `dropCurtain` / `setDropCurtain` in
   `room.js`, the cord and timing in `app.js`.
+- **Step 1h (scrapbook)**: a "Scrapbook" button at the top left of the
+  stage (and "Open scrapbook" on the Bravo card after saving). An album page
+  with every saved dress as a mounted photo with gold corners, newest first,
+  name and date. Tap one to see it large with "Make it again" (puts it back
+  on the form; Undo brings back the dress from before) and "Take it out of
+  the scrapbook" (asks first). Kind empty page when nothing is saved yet.
+  Saved in the browser (`atelier.scrapbook.v1`).
 - Tried other art styles (ink & cel, watercolor sketch) in a test page; Nez
   preferred the current look, so the test was removed.
 
@@ -117,8 +124,7 @@
 ### Rating and rewards
 - [ ] Style labels on every piece, fabric and trim
 - [ ] 1–5 stars and a kind note for story dresses
-- [ ] Scrapbook of every finished dress (saving works; the page to see them
-      is next)
+- [x] Scrapbook of every finished dress
 - [ ] Rosette with a tiny stargazer lily for five-star dresses
 - [x] No money, shop or unlocks
 
@@ -145,7 +151,7 @@
 - [x] Decorating drawer (Trims tab), Undo (Freestyle still to come)
 - [ ] Finished screen: backdrops (plain, gradient, starry night, own photo),
       sway, save a picture, add to scrapbook
-- [ ] Scrapbook
+- [x] Scrapbook
 - [ ] Story letters
 
 ### How it should look
@@ -165,8 +171,7 @@
 
 ### Build order
 - [ ] 1. First playable: sketchbook, fabric and color, decorate, curtain call
-      and saving done; still to do: scrapbook page, quick cutting and sewing
-      animations
+      and scrapbook done; still to do: quick cutting and sewing animations
 - [ ] 2. Finished screen: backdrops and save-a-picture
 - [ ] 3. "Let me do it" for cutting and sewing
 - [ ] 4. Story route
@@ -178,11 +183,10 @@
   between visits; VS Code + Live Server setup for working on a laptop.
 
 ## Next
-1. Scrapbook page: every saved dress, tap to see it large, "Make it again".
-2. Quick automatic cutting + sewing animations between steps.
+1. Quick automatic cutting + sewing animations between steps.
    (That finishes build step 1.)
-3. More trims: rhinestones, gold cord, flowers, a stargazer lily appliqué,
+2. More trims: rhinestones, gold cord, flowers, a stargazer lily appliqué,
    feather trim; Freestyle placement (drag anywhere, stays on the dress).
-4. More prints (florals, damask, lace) and more ballet pieces.
-5. A "mix your own" jar for custom colors.
-6. Soft sounds and a mute button.
+3. More prints (florals, damask, lace) and more ballet pieces.
+4. A "mix your own" jar for custom colors.
+5. Soft sounds and a mute button.
