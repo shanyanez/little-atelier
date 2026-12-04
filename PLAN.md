@@ -6,10 +6,12 @@ usually play games. You make a dress step by step and end up with something
 pretty you're proud of. One dress takes about 20 minutes.
 - Plays in a phone browser from one link (no app). Everything works with one finger.
 - Nothing can be failed. Fiddly steps can be done automatically.
-- Y2K dream-bedroom look: a glossy pink room (checkerboard floor, heart
-  wallpaper, lava lamp, bulb mirror, fluffy rug), satin dresses with shine,
-  die-cut stickers, nail-polish bottles, sparkles. Whimsical and playful, never
-  bland or generic. Our own style: no real brand names, logos or dolls.
+- Swan Lake ballet-theatre look (she is a ballerina): the dress stands on a
+  stage with a painted moonlit lake and swans behind it, dusty-rose velvet
+  curtains with gold tie-backs, footlights and drifting feathers. Soft,
+  elegant pink with ivory and gold; never childish. The controls look like a
+  ballet programme. Our own scene: no copying any real production, company,
+  brand or logo.
 - All visuals are drawn in code (no hand-drawn art needed).
 - Inspired by the *kind* of gameplay in Dressmaker, but all art, names,
   characters, story and screens are our own.
@@ -66,9 +68,9 @@ pretty you're proud of. One dress takes about 20 minutes.
 - Flat front view on the dress form (no real 3D for now): soft shading, a shadow
   under the skirt, see-through layers and shiny trims, so it still feels rich.
 - "Twirl" = a gentle sway-and-sparkle animation.
-- What makes dresses look good: layers, trim along edges, one or two accent
-  colors repeated (gold, pearl), a soft glow behind the dress so it pops off
-  the pink room.
+- What makes dresses look good: layers (tulle!), trim along edges, one or two
+  accent colors repeated (gold, pearl), a spotlight so the dress glows on the
+  stage.
 
 ## The "nothing looks awkward" rule
 - Every piece meets at the same joining points (same waistline, same shoulder

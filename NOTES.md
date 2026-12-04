@@ -23,10 +23,10 @@
   shadow, and dashed top-stitching.
 - All pieces live in `studio-test/js/dress.js`. Adding a piece = adding one
   entry there; it shows up in the studio, as a sticker, and on the combo page.
-- The room lives in `studio-test/js/room.js` (390 × 520 box; the dress form
-  stands on the rug at (195, 458)).
-- Fonts are stored in `studio-test/fonts/` (Pacifico for the title, Fredoka
-  for everything else; both free to use, licenses included).
+- The stage lives in `studio-test/js/room.js` (390 × 520 box plus 70 of
+  headroom for the title; the dress form's pedestal sits at (195, 458)).
+- Fonts are stored in `studio-test/fonts/` (Cormorant Garamond for titles and
+  names, Jost for small labels; both free to use, licenses included).
 
 ## Done
 - **Step 1a (tiny first step)**: dress form, 2 bodices, 2 sleeves, 2 skirts,
@@ -57,8 +57,20 @@
   and a deeper tone on very light ones (Pearl, Butter...). Prints live in
   `PRINTS` in `dress.js`; one small tile each.
 
+- **Step 1e (Swan Lake look)**: replaced the Y2K bedroom with a ballet stage:
+  moonlit lake backdrop with swans (two make a heart), velvet curtains with
+  gold tassels, gold valance, wooden stage, spotlight, footlights, drifting
+  feathers. Ivory-and-gold programme panel. New classical **Tutu** skirt with
+  a second layer of net. Pieces renamed (Sweetheart, Odette, Petal, Bishop,
+  Romantic, Ballgown, Tutu). Colors are 12 silk ribbon spools (Ballet Slipper,
+  Stargazer, Rose Quartz, Dusty Rose, Odette White, Champagne, Gold Leaf,
+  Moonlight, Lilac Mist, Lake Blue, Plum Velvet, Odile Black). Prints: Plain,
+  Pearl Dots, Pinstripe, Lattice, Starlight, Feathers. Very light colors get
+  gentler shadows so white stays white.
+
 ## Next
-1. More prints (leopard? cherries? florals, damask from the plan).
+1. More prints (florals, damask, lace) and more ballet pieces (romantic
+   bodice with off-shoulder straps, feathered swan tutu).
 2. A "mix your own" polish jar for custom colors.
 3. Quick automatic cutting + sewing animations between steps.
 4. Decorating: first trims (lace hem, pearls, a bow, rhinestones), Neat mode
