@@ -68,12 +68,21 @@
   Pearl Dots, Pinstripe, Lattice, Starlight, Feathers. Very light colors get
   gentler shadows so white stays white.
 
+- **Step 1f (first trims + undo)**: new Trims tab. Pearls (neckline, waist,
+  cuffs, hem), Lace (neckline, cuffs, hem), Satin Bow (neckline, waist). Tap
+  to add, tap again to remove. Trims follow each piece's real edges (`edges`
+  on every piece in `dress.js`), so they never float. The bow is ivory, or
+  dusty rose on very light bodices. Undo button on the stage undoes any
+  change (pieces, colors, prints, trims), and is remembered between visits.
+- Tried other art styles (ink & cel, watercolor sketch) in a test page; Nez
+  preferred the current look, so the test was removed.
+
 ## Next
-1. More prints (florals, damask, lace) and more ballet pieces (romantic
+1. More trims: rhinestones, gold cord, flowers, a stargazer lily appliqué,
+   feather trim; Freestyle placement (drag anywhere, stays on the dress).
+2. More prints (florals, damask, lace) and more ballet pieces (romantic
    bodice with off-shoulder straps, feathered swan tutu).
-2. A "mix your own" polish jar for custom colors.
-3. Quick automatic cutting + sewing animations between steps.
-4. Decorating: first trims (lace hem, pearls, a bow, rhinestones), Neat mode
-   first, with undo.
+3. A "mix your own" jar for custom colors.
+4. Quick automatic cutting + sewing animations between steps.
 5. "See it twirl" finish moment + save to scrapbook.
 6. Soft sounds and a mute button.

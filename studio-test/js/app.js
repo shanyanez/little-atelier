@@ -9,7 +9,14 @@
     skirt: '<path d="M9,4 L15,4 Q19,12 21,20 Q12,23 3,20 Q5,12 9,4 Z"/>',
     color: '<ellipse cx="11" cy="5" rx="7" ry="2.5"/><rect x="5" y="5" width="12" height="13"/><ellipse cx="11" cy="18" rx="7" ry="2.5"/><path d="M16,11 C22,12 20,18 23,22 L20,22 C18,18 19,14 15,13 Z"/>',
     print: '<path d="M12,2 C18,7 17,15 12,22 C7,15 6,7 12,2 Z"/>',
+    trim: '<circle cx="4.5" cy="9" r="2.6"/><circle cx="9.5" cy="12.5" r="2.6"/><circle cx="14.5" cy="12.5" r="2.6"/><circle cx="19.5" cy="9" r="2.6"/>',
     all: '<path d="M12,2 Q13.5,10.5 22,12 Q13.5,13.5 12,22 Q10.5,13.5 2,12 Q10.5,10.5 12,2 Z"/>'
+  };
+
+  var TRIM_ICONS = {
+    pearls: '<circle cx="4.5" cy="9" r="2.6"/><circle cx="9.5" cy="12.5" r="2.6"/><circle cx="14.5" cy="12.5" r="2.6"/><circle cx="19.5" cy="9" r="2.6"/>',
+    lace: '<path d="M2,7 L22,7 L22,9 Q19.5,15 17,9 Q14.5,15 12,9 Q9.5,15 7,9 Q4.5,15 2,9 Z"/>',
+    bow: '<path d="M12,12 C8,5 2,6 3,11 C4,16 9,14 12,12 C15,14 20,16 21,11 C22,6 16,5 12,12 Z M11,13 L8,21 L10.5,20.5 L12,14 Z M13,13 L16,21 L13.5,20.5 L12,14 Z"/>'
   };
 
   var TABS = [
@@ -17,7 +24,8 @@
     { id: 'sleeves', label: 'Sleeves' },
     { id: 'skirt', label: 'Skirt' },
     { id: 'color', label: 'Color' },
-    { id: 'print', label: 'Prints' }
+    { id: 'print', label: 'Prints' },
+    { id: 'trim', label: 'Trims' }
   ];
 
   var TARGETS = [
@@ -30,8 +38,11 @@
   var dress = {
     bodice: 'laced', sleeves: 'puff', skirt: 'tutu',
     colors: { bodice: 'slipper', sleeves: 'slipper', skirt: 'slipper' },
-    prints: { bodice: 'plain', sleeves: 'plain', skirt: 'plain' }
+    prints: { bodice: 'plain', sleeves: 'plain', skirt: 'plain' },
+    trims: []
   };
+  var HISTORY_KEY = 'atelier.history.v4';
+  var history = [];
 
   function load() {
     try {
@@ -42,6 +53,8 @@
         if (saved.colors && saved.colors[k]) dress.colors[k] = saved.colors[k];
         if (saved.prints && saved.prints[k]) dress.prints[k] = saved.prints[k];
       });
+      if (Array.isArray(saved.trims)) dress.trims = saved.trims;
+      history = JSON.parse(localStorage.getItem(HISTORY_KEY)) || [];
     } catch (e) { /* nothing saved yet */ }
   }
   load();
@@ -53,7 +66,18 @@
   var optionsEl = document.getElementById('options');
 
   function save() {
-    try { localStorage.setItem(SAVE_KEY, JSON.stringify(dress)); } catch (e) { /* private mode */ }
+    try {
+      localStorage.setItem(SAVE_KEY, JSON.stringify(dress));
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+    } catch (e) { /* private mode */ }
+  }
+  // remember how the dress looked before each change, so Undo always works
+  function remember() {
+    history.push(JSON.stringify(dress));
+    if (history.length > 60) history.shift();
+  }
+  function hasTrim(type, spot) {
+    return dress.trims.some(function (t) { return t.type === type && t.spot === spot; });
   }
 
   // the value shown as chosen for the current target ('' when parts differ)
@@ -120,6 +144,14 @@
         return '<button class="swatch' + (pr.id === curP ? ' on' : '') + (pop === pr.id ? ' pop' : '') + '" data-print="' + pr.id + '" style="--tilt:' + ((i % 3) - 1) * 3 + 'deg">' +
           '<span class="art">' + A.renderSwatch(pr.id, col) + '</span><span class="name">' + pr.name + '</span></button>';
       }).join('') + '</div>';
+    } else if (tab === 'trim') {
+      html = '<div class="trims">' + A.TRIMS.map(function (t) {
+        return '<div class="trim-row"><span class="trim-name"><svg viewBox="0 0 24 24" aria-hidden="true">' + TRIM_ICONS[t.id] + '</svg>' + t.name + '</span>' +
+          '<span class="spots">' + t.spots.map(function (sp) {
+            var on = hasTrim(t.id, sp);
+            return '<button class="spot' + (on ? ' on' : '') + '" data-trim="' + t.id + '" data-spot="' + sp + '" aria-pressed="' + on + '">' + A.SPOTS[sp] + '</button>';
+          }).join('') + '</span></div>';
+      }).join('') + '<p class="hint">Tap to add, tap again to take it off.</p></div>';
     } else {
       html = '<div class="sheet">' + A.PIECES[tab].map(function (p, i) {
         var on = p.id === dress[tab];
@@ -147,17 +179,38 @@
     var piece = e.target.closest('[data-piece]');
     var color = e.target.closest('[data-color]');
     var print = e.target.closest('[data-print]');
+    var trim = e.target.closest('[data-trim]');
     var picked;
-    if (piece) { dress[tab] = piece.dataset.piece; picked = piece.dataset.piece; }
+    if (!piece && !color && !print && !trim) return;
+    remember();
+    if (trim) {
+      var type = trim.dataset.trim, spot = trim.dataset.spot;
+      if (hasTrim(type, spot)) dress.trims = dress.trims.filter(function (t) { return !(t.type === type && t.spot === spot); });
+      else dress.trims = dress.trims.concat([{ type: type, spot: spot }]);
+    }
+    else if (piece) { dress[tab] = piece.dataset.piece; picked = piece.dataset.piece; }
     else if (color) { setFor('colors', color.dataset.color); picked = color.dataset.color; }
     else if (print) { setFor('prints', print.dataset.print); picked = print.dataset.print; }
-    else return;
     save();
+    drawUndo();
     drawRoom(true);
     drawOptions(picked);
+  });
+
+  var undoBtn = document.getElementById('undo');
+  function drawUndo() { undoBtn.disabled = !history.length; }
+  undoBtn.addEventListener('click', function () {
+    if (!history.length) return;
+    var prev = JSON.parse(history.pop());
+    Object.keys(prev).forEach(function (k) { dress[k] = prev[k]; });
+    save();
+    drawRoom(true);
+    drawOptions();
+    drawUndo();
   });
 
   drawRoom(false);
   drawTabs();
   drawOptions();
+  drawUndo();
 })();
