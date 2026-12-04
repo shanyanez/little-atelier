@@ -96,13 +96,24 @@
   dress; sparkles fly out and the skirt swings like real fabric (the bodice
   stays still, no more squashing). Code: `dropCurtain` / `setDropCurtain` in
   `room.js`, the cord and timing in `app.js`.
-- **Step 1h (scrapbook)**: a "Scrapbook" button at the top left of the
+- **Step 1h (scrapbook, replaced in 1i)**: a "Scrapbook" button at the top left of the
   stage (and "Open scrapbook" on the Bravo card after saving). An album page
   with every saved dress as a mounted photo with gold corners, newest first,
   name and date. Tap one to see it large with "Make it again" (puts it back
   on the form; Undo brings back the dress from before) and "Take it out of
   the scrapbook" (asks first). Kind empty page when nothing is saved yet.
   Saved in the browser (`atelier.scrapbook.v1`).
+- **Step 1i (shoes, wardrobe, redo)**: the scrapbook became a costume
+  wardrobe. A pair of pink satin pointe shoes with a "Wardrobe" tag sits on
+  the stage floor (bottom left). Tap them: velvet curtains close from the
+  sides over the whole screen, then open on the wardrobe: an ivory armoire
+  with a gold rail, every saved dress on a padded hanger with a name tag
+  (newest first). Slide along the rail and the dresses sway; arrows and the
+  mouse wheel work on laptops. Tap a dress to bring it forward: "Wear it
+  again", "Back to the wardrobe", "Take it off the rail" (asks first).
+  Undo moved to the right with a new Redo, above the zoom buttons; zoom out
+  and Fit only show while zoomed, and the pull cord tucks away while zoomed.
+  The Bravo card now says "Hang it in the wardrobe".
 - Tried other art styles (ink & cel, watercolor sketch) in a test page; Nez
   preferred the current look, so the test was removed.
 
@@ -110,7 +121,7 @@
 
 ### The vision
 - [x] Plays in a phone browser from one link, one finger (also laptop and iPad)
-- [x] Nothing can be failed; Undo for every change
+- [x] Nothing can be failed; Undo and Redo for every change
 - [x] All visuals drawn in code
 - [x] A look of our own (now Swan Lake ballet theatre)
 - [ ] Most options for her favorites: fabric, color, decorating (started:
@@ -124,7 +135,7 @@
 ### Rating and rewards
 - [ ] Style labels on every piece, fabric and trim
 - [ ] 1–5 stars and a kind note for story dresses
-- [x] Scrapbook of every finished dress
+- [x] Scrapbook of every finished dress (as a costume wardrobe)
 - [ ] Rosette with a tiny stargazer lily for five-star dresses
 - [x] No money, shop or unlocks
 
@@ -151,7 +162,7 @@
 - [x] Decorating drawer (Trims tab), Undo (Freestyle still to come)
 - [ ] Finished screen: backdrops (plain, gradient, starry night, own photo),
       sway, save a picture, add to scrapbook
-- [x] Scrapbook
+- [x] Scrapbook (the wardrobe)
 - [ ] Story letters
 
 ### How it should look
@@ -171,7 +182,7 @@
 
 ### Build order
 - [ ] 1. First playable: sketchbook, fabric and color, decorate, curtain call
-      and scrapbook done; still to do: quick cutting and sewing animations
+      and wardrobe done; still to do: quick cutting and sewing animations
 - [ ] 2. Finished screen: backdrops and save-a-picture
 - [ ] 3. "Let me do it" for cutting and sewing
 - [ ] 4. Story route

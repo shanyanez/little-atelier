@@ -367,11 +367,24 @@
     return s;
   }
 
+  /* For the wardrobe: the inside back of the dress (seen through the
+     neckline) and a padded satin hanger with a gold hook, instead of the form. */
+  function drawHanger(x) {
+    return '' +
+      '<path d="M112,90 Q150,80 188,90 L182,134 L118,134 Z" fill="' + dark(x.hexB, .35) + '"/>' +
+      '<path d="M112,90 Q150,80 188,90 L182,134 L118,134 Z" fill="#000" opacity=".12"/>' +
+      '<path d="M150,86 L150,64 C150,52 163,52 163,42 C163,31 147,30 145,39" fill="none" stroke="#9c7a3c" stroke-width="3.4" stroke-linecap="round"/>' +
+      '<path d="M150,86 L150,64 C150,52 163,52 163,42 C163,31 147,30 145,39" fill="none" stroke="#f3dea6" stroke-width="1.3" stroke-linecap="round"/>' +
+      '<path d="M102,104 Q126,86 150,85 Q174,86 198,104" fill="none" stroke="#c9a6ad" stroke-width="10" stroke-linecap="round"/>' +
+      '<path d="M102,103 Q126,85 150,84 Q174,85 198,103" fill="none" stroke="#f6e8ea" stroke-width="7" stroke-linecap="round"/>' +
+      '<path d="M146,84 L154,84 L153,92 L147,92 Z" fill="#cdab68"/>';
+  }
+
   /* The dress pieces only (no <svg> wrapper), so the room can place it. */
   function dressMarkup(opts) {
     var p = 'd' + (uid++) + '_';
     var x = parts(opts);
-    var s = defs(p) + drawForm(p);
+    var s = defs(p) + (opts.hanging ? drawHanger(x) : drawForm(p));
     s += '<g class="dress" filter="url(#' + p + 'drop)">';
     s += '<g class="sway">' + drawPiece(x.skirt, x.hexK, p, false, 'k', x.prK) + '</g>';
     s += drawPiece(x.sleeves, x.hexS, p, false, 's', x.prS) + drawPiece(x.sleeves, x.hexS, p, true, 's', x.prS);
@@ -395,6 +408,17 @@
   function renderDress(opts) {
     return '<svg class="dress-svg" viewBox="0 0 300 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dress on a dress form">' +
       dressMarkup(opts) + '</svg>';
+  }
+
+  /* A dress on its hanger, cropped from the hook to the hem (for the wardrobe). */
+  function renderHanging(opts) {
+    var o = {}; Object.keys(opts).forEach(function (k) { o[k] = opts[k]; });
+    o.hanging = true;
+    var k = find('skirt', o.skirt), low = 0;
+    k.shape.replace(/-?[\d.]+,(-?[\d.]+)/g, function (m, y) { low = Math.max(low, +y); return m; });
+    var h = Math.min(420, low + (k.underlayer ? 7 : 0) + 12) - 26; // the tutu's net hangs 7 lower
+    return '<svg class="hanging-svg" viewBox="18 26 264 ' + h + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A dress on a hanger">' +
+      dressMarkup(o) + '</svg>';
   }
 
   /* A single piece on its own, cropped tight: used for the sticker choices. */
@@ -423,7 +447,7 @@
 
   window.Atelier = {
     PIECES: PIECES, COLORS: COLORS, JOINS: JOINS,
-    renderDress: renderDress, renderPiece: renderPiece, dressMarkup: dressMarkup,
+    renderDress: renderDress, renderHanging: renderHanging, renderPiece: renderPiece, dressMarkup: dressMarkup,
     PRINTS: PRINTS, renderSwatch: renderSwatch, TRIMS: TRIMS, SPOTS: SPOTS,
     colorHex: colorHex, dark: dark, light: light
   };
