@@ -465,7 +465,7 @@
     document.getElementById('removeRow').hidden = false;
     document.getElementById('confirmRow').hidden = true;
     lookEl.hidden = false;
-    document.getElementById('again').focus();
+    document.getElementById('again').focus({ preventScroll: true });
   }
   function hideLook() { lookEl.hidden = true; looking = null; }
 
@@ -483,24 +483,83 @@
       return wait(900);
     }).then(function () { changing = false; });
   }
+  // paint pots: she can choose the wardrobe's colour (remembered)
+  var PAINT_KEY = 'atelier.wardrobe.v1';
+  var PAINTS = [
+    { id: 'ivory', name: 'Ivory', hex: '#f6ebdf' }, { id: 'blush', name: 'Blush', hex: '#f2c6ca' },
+    { id: 'champagne', name: 'Champagne', hex: '#eedcbc' }, { id: 'lilac', name: 'Lilac', hex: '#dccbe8' },
+    { id: 'lake', name: 'Lake Blue', hex: '#c9d9ea' }, { id: 'plum', name: 'Plum', hex: '#5b3549' }
+  ];
+  var paint = 'ivory';
+  try { paint = localStorage.getItem(PAINT_KEY) || 'ivory'; } catch (e) { /* private mode */ }
+  function pot(c) {
+    return '<svg viewBox="0 0 28 30" aria-hidden="true">' +
+      '<ellipse cx="14" cy="27.5" rx="11" ry="2" fill="#000" opacity=".25"/>' +
+      '<path d="M4,9 L24,9 L22.5,26 Q14,28.5 5.5,26 Z" fill="' + c.hex + '" stroke="#8f6d33" stroke-width=".8"/>' +
+      '<path d="M7,11 L8,24" stroke="#fff" stroke-opacity=".55" stroke-width="1.4" stroke-linecap="round"/>' +
+      '<path d="M4,9 Q9,13 12,9 Q12,15 14,15 Q16,15 16,9" fill="' + c.hex + '" stroke="#8f6d33" stroke-width=".6"/>' +
+      '<rect x="3" y="5.5" width="22" height="4" rx="1.5" fill="#cdab68"/><rect x="3" y="5.5" width="22" height="1.4" rx=".7" fill="#f3dea6"/>' +
+      '<path d="M11,5.5 Q14,1 17,5.5" fill="none" stroke="#cdab68" stroke-width="1.2"/></svg>';
+  }
+  var paintsEl = document.getElementById('paints');
+  function drawPaints() {
+    bookEl.dataset.paint = paint;
+    paintsEl.innerHTML = PAINTS.map(function (c) {
+      return '<button class="pot' + (c.id === paint ? ' on' : '') + '" data-paint="' + c.id + '" aria-label="Paint it ' + c.name + '" aria-pressed="' + (c.id === paint) + '">' + pot(c) + '</button>';
+    }).join('');
+  }
+  paintsEl.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-paint]');
+    if (!b) return;
+    paint = b.dataset.paint;
+    try { localStorage.setItem(PAINT_KEY, paint); } catch (err) { /* private mode */ }
+    drawPaints();
+  });
+  drawPaints();
+
+  // she arrives with the doors shut; they swing open as the curtains part
+  function setDoors(state) { // 'open', 'shut', 'opening' or 'closing'
+    bookEl.classList.remove('doors-shut', 'doors-opening', 'doors-closing');
+    if (state !== 'open') bookEl.classList.add('doors-' + state);
+  }
+  var shoesEl = document.getElementById('openBook');
   function openWardrobe() {
+    if (changing) return;
     zoom.fit();
+    shoesEl.classList.remove('twirl'); void shoesEl.offsetWidth; shoesEl.classList.add('twirl');
     changeScene(function () {
       drawWardrobe();
+      drawPaints();
       bookEl.hidden = false;
-    }).then(function () { document.getElementById('closeBook').focus(); });
+      setDoors(calm ? 'open' : 'shut');
+      if (!calm) {
+        setTimeout(function () { setDoors('opening'); }, 750);
+        setTimeout(function () { if (bookEl.classList.contains('doors-opening')) setDoors('open'); }, 750 + 900);
+      }
+    }).then(function () {
+      shoesEl.classList.remove('twirl');
+      document.getElementById('closeBook').focus({ preventScroll: true });
+    });
   }
+  // the doors swing shut, then the curtains take her back to the stage
   function closeWardrobe(after) {
-    changeScene(function () {
-      hideLook();
-      bookEl.hidden = true;
-      if (after) after();
+    if (changing || bookEl.classList.contains('doors-closing')) return;
+    hideLook();
+    setDoors(calm ? 'open' : 'closing');
+    wait(850).then(function () {
+      return changeScene(function () {
+        bookEl.hidden = true;
+        setDoors('open');
+        if (after) after();
+      });
     });
   }
 
   document.getElementById('openBook').addEventListener('click', openWardrobe);
   document.getElementById('bravoBook').addEventListener('click', function () { closeBravo(); openWardrobe(); });
-  document.getElementById('closeBook').addEventListener('click', function () { closeWardrobe(); });
+  Array.prototype.forEach.call(bookEl.querySelectorAll('.door, .door-tag'), function (d) {
+    d.addEventListener('click', function () { closeWardrobe(); });
+  });
   railEl.addEventListener('click', function (e) {
     var b = e.target.closest('.hanger[data-id]');
     if (b) showLook(b.dataset.id);

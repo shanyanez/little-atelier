@@ -9,33 +9,41 @@
   <title>The Little Atelier</title>
   <link rel="preload" href="fonts/cormorant-garamond-latin-600-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/jost-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
   <main class="app">
     <section class="stage">
       <div id="room"></div>
       <button class="shoes" id="openBook" aria-label="Open the wardrobe">
-<svg viewBox="0 0 96 66" aria-hidden="true">
+<svg viewBox="0 0 110 76" aria-hidden="true">
         <defs>
-        <linearGradient id="ps_satin" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d99ea8"/><stop offset=".35" stop-color="#f6d6d7"/><stop offset=".55" stop-color="#fdeceb"/><stop offset="1" stop-color="#e2adb5"/></linearGradient>
-        <linearGradient id="ps_lining" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8606f"/><stop offset="1" stop-color="#e7b9bf"/></linearGradient>
-        <linearGradient id="ps_ribbon" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f6d2d4"/><stop offset="1" stop-color="#e3a9b2"/></linearGradient>
+        <linearGradient id="ps_satin" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e7aeb7"/><stop offset=".32" stop-color="#f9dcdd"/><stop offset=".52" stop-color="#fff2f1"/><stop offset=".8" stop-color="#f4cdd1"/><stop offset="1" stop-color="#e3a6b0"/></linearGradient>
+        <radialGradient id="ps_lining" cx=".5" cy=".7" r=".7"><stop offset="0" stop-color="#f3c9cd"/><stop offset="1" stop-color="#c0808d"/></radialGradient>
+        <linearGradient id="ps_ribbon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8d7da"/><stop offset="1" stop-color="#eab3bb"/></linearGradient>
         <g id="ps_shoe">
-        <path d="M6,5 Q11,0 16,5 C20,15 22,28 22,40 C22,54 17,62 11,62 C5,62 0,54 0,40 C0,28 2,15 6,5 Z" fill="url(#ps_satin)"/>
-        <path d="M5,10 Q11,6.5 17,10" fill="none" stroke="#c98a95" stroke-width=".8"/>
-        <ellipse cx="11" cy="45" rx="7.6" ry="13.5" fill="url(#ps_lining)"/>
-        <ellipse cx="11" cy="45" rx="7.6" ry="13.5" fill="none" stroke="#f9e3e4" stroke-width="1.3"/>
-        <path d="M8,9 C7,16 7,24 8,30" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.6" stroke-linecap="round"/>
-        <path d="M11,31.5 L11,34" stroke="#c98a95" stroke-width="1"/>
+        <path d="M6.5,5 Q12,-.5 17.5,5 C22,15 24,28 24,41 C24,55 18.5,63 12,63 C5.5,63 0,55 0,41 C0,28 2,15 6.5,5 Z" fill="url(#ps_satin)"/>
+        <path d="M6.5,5 Q12,-.5 17.5,5 C22,15 24,28 24,41 C24,55 18.5,63 12,63 C5.5,63 0,55 0,41 C0,28 2,15 6.5,5 Z" fill="none" stroke="#d797a2" stroke-width=".7"/>
+        <path d="M5.5,10.5 Q12,7 18.5,10.5" fill="none" stroke="#d797a2" stroke-width=".7"/>
+        <ellipse cx="12" cy="46" rx="8.2" ry="14" fill="url(#ps_lining)"/>
+        <ellipse cx="12" cy="46" rx="8.2" ry="14" fill="none" stroke="#fff4f3" stroke-width="1.6"/>
+        <path d="M8.5,9 C7.5,16 7.5,24 8.5,30" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="1.8" stroke-linecap="round"/>
+        <!-- the little drawstring bow -->
+        <path d="M12,32.5 C8.5,29 5.5,31 7,33.5 C8,35 10.5,34 12,32.5 C13.5,34 16,35 17,33.5 C18.5,31 15.5,29 12,32.5 Z" fill="#e48c9c"/>
+        <circle cx="12" cy="32.6" r="1.3" fill="#f7b9c3"/>
+        <path d="M11.4,33.5 L10,37.5 M12.6,33.5 L14,37.5" stroke="#e48c9c" stroke-width=".9" stroke-linecap="round"/>
         </g>
         </defs>
-        <ellipse cx="48" cy="58" rx="40" ry="5.5" fill="#3d1c2a" opacity=".22"/>
-        <!-- ribbons trailing on the floor -->
-        <path d="M30,44 C20,50 12,44 6,52 C3,57 10,62 18,59 M38,40 C30,52 26,54 30,60 M58,42 C66,52 62,56 70,59 C78,62 88,58 90,52 M64,46 C74,46 80,42 86,46" fill="none" stroke="url(#ps_ribbon)" stroke-width="2.8" stroke-linecap="round"/>
-        <path d="M30,44 C20,50 12,44 6,52 M58,42 C66,52 62,56 70,59" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".8"/>
-        <use href="#ps_shoe" transform="translate(23,6) rotate(-26 11 31)"/>
-        <use href="#ps_shoe" transform="translate(50,4) rotate(20 11 31)"/>
+        <ellipse cx="55" cy="68" rx="44" ry="6" fill="#3d1c2a" opacity=".2"/>
+        <!-- ribbons: each swings from where it is sewn to the shoe -->
+        <g class="rib rib1"><path d="M33,49 C24,52 18,48 12,54 C7,59 11,66 19,64 C25,62 22,57 18,59" fill="none" stroke="url(#ps_ribbon)" stroke-width="3.2" stroke-linecap="round"/><path d="M33,49 C24,52 18,48 12,54" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width=".9"/></g>
+        <g class="rib rib2"><path d="M44,50 C42,58 36,62 40,68 C43,72 50,69 48,65" fill="none" stroke="url(#ps_ribbon)" stroke-width="3" stroke-linecap="round"/></g>
+        <g class="rib rib3"><path d="M66,48 C70,58 76,60 82,63 C89,66 97,62 94,56 C92,52 86,55 88,58" fill="none" stroke="url(#ps_ribbon)" stroke-width="3.2" stroke-linecap="round"/><path d="M66,48 C70,58 76,60 82,63" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width=".9"/></g>
+        <g class="rib rib4"><path d="M77,46 C86,44 92,40 99,44 C104,47 101,53 97,51" fill="none" stroke="url(#ps_ribbon)" stroke-width="3" stroke-linecap="round"/></g>
+        <use href="#ps_shoe" transform="translate(27,6) rotate(-20 12 32)"/>
+        <use href="#ps_shoe" transform="translate(57,4) rotate(18 12 32)"/>
+        <!-- a tiny sparkle on the satin -->
+        <path class="glint" d="M44,14 Q44.6,16.4 47,17 Q44.6,17.6 44,20 Q43.4,17.6 41,17 Q43.4,16.4 44,14 Z" fill="#fff"/>
         </svg>
         <span class="tag">Wardrobe</span>
       </button>
@@ -112,12 +120,12 @@
         <div class="hangers" id="pages"></div>
         <button class="nudge prev" id="railPrev" aria-label="Slide the rail left">&lsaquo;</button>
         <button class="nudge next" id="railNext" aria-label="Slide the rail right">&rsaquo;</button>
-        <div class="shelf" aria-hidden="true"></div>
-        <div class="door l" aria-hidden="true"></div>
-        <div class="door r" aria-hidden="true"></div>
+        <div class="shelf"><div class="paints" id="paints" role="group" aria-label="Paint the wardrobe"></div></div>
+        <button class="door l" aria-label="Close the doors and go back to the stage"><span class="knob"></span></button>
+        <button class="door r" id="closeBook" aria-label="Close the doors and go back to the stage"><span class="knob"></span></button>
+        <button class="door-tag" tabindex="-1" aria-hidden="true">To the stage</button>
       </div>
     </div>
-    <button class="to-stage" id="closeBook">Back to the stage</button>
 
     <div class="look" id="look" hidden>
       <div class="look-card">
@@ -136,9 +144,9 @@
 
   <div class="drapes" id="drapes" aria-hidden="true"><div class="drape l"></div><div class="drape r"></div></div>
 
-  <script src="js/dress.js?v=14"></script>
-  <script src="js/room.js?v=14"></script>
-  <script src="js/zoom.js?v=14"></script>
-  <script src="js/app.js?v=14"></script>
+  <script src="js/dress.js?v=15"></script>
+  <script src="js/room.js?v=15"></script>
+  <script src="js/zoom.js?v=15"></script>
+  <script src="js/app.js?v=15"></script>
 </body>
 </html>

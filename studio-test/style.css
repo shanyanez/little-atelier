@@ -520,14 +520,44 @@ body {
   cursor: pointer;
   transition: opacity .4s, transform .25s;
 }
-.shoes svg { display: block; width: 92px; height: auto; filter: drop-shadow(0 2px 3px rgba(61, 28, 42, .3)); }
-.shoes:hover, .shoes:focus-visible { transform: translateY(-2px); }
+.shoes svg { display: block; width: 92px; height: auto; overflow: visible; filter: drop-shadow(0 2px 3px rgba(61, 28, 42, .3)); }
+/* the ribbons twirl when you hover (or tap) */
+.shoes .rib { transform-box: fill-box; }
+.shoes .rib1 { transform-origin: 100% 0; --turn: 1; }
+.shoes .rib2 { transform-origin: 50% 0; --turn: -1; }
+.shoes .rib3 { transform-origin: 0 0; --turn: -1; }
+.shoes .rib4 { transform-origin: 0 30%; --turn: 1; }
+.shoes .glint { transform-box: fill-box; transform-origin: center; opacity: .85; }
+.shoes.twirl .rib { animation: ribTwirl 1.1s ease-in-out; }
+.shoes.twirl .glint { animation: glint 1.1s ease-in-out; }
+@media (hover: hover) {
+  .shoes:hover { transform: translateY(-3px) rotate(-1.5deg); }
+  .shoes:hover .rib { animation: ribTwirl 1.1s ease-in-out; }
+  .shoes:hover .glint { animation: glint 1.1s ease-in-out; }
+  /* the curtain-call tassel gives a little bounce */
+  .pull:hover .cord { animation: tasselHop .8s cubic-bezier(.3, 1.4, .5, 1), cordSway 5s ease-in-out .8s infinite; }
+}
+.shoes:focus-visible { transform: translateY(-2px); }
+@keyframes ribTwirl {
+  0%, 100% { transform: rotate(0) scale(1); }
+  25% { transform: rotate(calc(var(--turn) * 16deg)) scale(1.06); }
+  55% { transform: rotate(calc(var(--turn) * -10deg)) scale(.97); }
+  80% { transform: rotate(calc(var(--turn) * 5deg)); }
+}
+@keyframes glint { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.8) rotate(45deg); opacity: 1; } }
+@keyframes tasselHop {
+  0% { transform: translateY(0); }
+  30% { transform: translateY(8px); }
+  60% { transform: translateY(-3px); }
+  80% { transform: translateY(1.5px); }
+  100% { transform: translateY(0); }
+}
 .shoes:focus-visible { outline: none; }
 .shoes:focus-visible svg { filter: drop-shadow(0 0 5px #fff3d0); }
 .shoes .tag {
   position: absolute;
-  left: 50px;
-  top: -14px;
+  left: 54px;
+  top: -12px;
   padding: 2px 8px 3px;
   border: 1px solid #cdab68;
   border-radius: 3px;
@@ -590,10 +620,23 @@ body {
   background:
     radial-gradient(ellipse at 50% 30%, rgba(255, 246, 238, .55), rgba(255, 246, 238, 0) 70%),
     repeating-linear-gradient(90deg, rgba(255, 255, 255, .28) 0 16px, rgba(255, 255, 255, 0) 16px 34px),
-    #e9d2cd;
+    var(--wall);
   overflow: hidden;
+  transition: background-color .5s;
 }
 .wardrobe[hidden] { display: none; }
+/* paint colours for the wardrobe (chosen with the paint pots on the shelf) */
+.wardrobe, .wardrobe[data-paint="ivory"] {
+  --wood: #f6ebdf; --wood-lt: #fffaf4; --wood-dk: #e4cfbf;
+  --back-1: #a35e6d; --back-2: #7a3a4b; --wall: #e9d2cd; --title: #8f5260; --count: #a8864a;
+  --door-ang: 80deg; --persp: 1800px; --door-show: 30px;
+}
+.wardrobe[data-paint="blush"] { --wood: #f2d0d2; --wood-lt: #fbe9ea; --wood-dk: #dca9ae; --back-1: #8e5a7c; --back-2: #5e3553; --wall: #f0dde0; --title: #8f5260; }
+.wardrobe[data-paint="champagne"] { --wood: #eedcbc; --wood-lt: #faf1e1; --wood-dk: #d8bf94; --back-1: #9b5b66; --back-2: #6c3142; --wall: #efe3d4; --title: #7a5a2e; }
+.wardrobe[data-paint="lilac"] { --wood: #e2d4ea; --wood-lt: #f3ecf7; --wood-dk: #c4aed2; --back-1: #6d5790; --back-2: #45365f; --wall: #e7dfee; --title: #5e4a7a; }
+.wardrobe[data-paint="lake"] { --wood: #d3e0ec; --wood-lt: #ecf2f8; --wood-dk: #a9bfd3; --back-1: #5a6e98; --back-2: #36425f; --wall: #dfe6ee; --title: #455a80; }
+.wardrobe[data-paint="plum"] { --wood: #5b3549; --wood-lt: #74485e; --wood-dk: #3d2236; --back-1: #c98a93; --back-2: #9a5464; --wall: #d8c2c9; --title: #f3dea6; --count: #e8cf98; }
+.wardrobe .cornice, .wardrobe .inside, .wardrobe .door, .wardrobe .shelf { transition: background .5s, border-color .5s, color .5s; }
 .armoire {
   position: relative;
   display: flex;
@@ -611,27 +654,26 @@ body {
   border: 2px solid var(--gold);
   border-bottom: 0;
   border-radius: 50% 50% 0 0 / 34px 34px 0 0;
-  background: linear-gradient(180deg, #fffaf4, #f1e3d4);
-  box-shadow: inset 0 0 0 5px #fbf6ef, inset 0 0 0 6px rgba(205, 171, 104, .55);
+  background: linear-gradient(180deg, var(--wood-lt), var(--wood));
+  box-shadow: inset 0 0 0 5px var(--wood-lt), inset 0 0 0 6px rgba(205, 171, 104, .55);
   text-align: center;
 }
-.cornice .crest { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); padding: 0 8px; background: #fbf6ef; color: var(--gold); font-size: 20px; line-height: 24px; border: 1px solid var(--gold); border-radius: 50%; }
-.cornice h2 { margin: 2px 0 0; font: italic 600 32px/1.05 var(--serif); color: var(--rose-deep); }
-.cornice .count { margin: 2px 0 0; font: 500 10px var(--sans); letter-spacing: .24em; text-transform: uppercase; color: #a8864a; }
+.cornice .crest { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); padding: 0 8px; background: var(--wood-lt); color: var(--gold); font-size: 20px; line-height: 24px; border: 1px solid var(--gold); border-radius: 50%; }
+.cornice h2 { margin: 2px 0 0; font: italic 600 32px/1.05 var(--serif); color: var(--title); }
+.cornice .count { margin: 2px 0 0; font: 500 10px var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--count); }
 /* the inside: velvet back wall, lit from above */
 .inside {
   position: relative;
   flex: 1 1 auto;
   min-height: 0;
-  border: 14px solid #f6ebdf;
+  border: 14px solid var(--wood);
   border-top-width: 10px;
   border-bottom: 0;
   background:
     radial-gradient(ellipse at 50% -10%, rgba(255, 232, 220, .45), rgba(255, 232, 220, 0) 60%),
     repeating-linear-gradient(90deg, rgba(0, 0, 0, .06) 0 2px, rgba(0, 0, 0, 0) 2px 26px),
-    linear-gradient(180deg, #a35e6d, #7a3a4b);
+    linear-gradient(180deg, var(--back-1), var(--back-2));
   box-shadow: inset 0 12px 24px rgba(40, 14, 26, .45), 0 0 0 2px var(--gold);
-  overflow: hidden;
 }
 .rail {
   position: absolute;
@@ -712,9 +754,9 @@ body {
 .empty-note {
   position: absolute;
   left: 50%;
-  top: 52%;
+  top: 70%;
   z-index: 3;
-  width: min(280px, 80%);
+  width: min(270px, 74%);
   padding: 14px 16px;
   border: 1px solid var(--gold);
   border-radius: 6px;
@@ -738,22 +780,88 @@ body {
   height: 46px;
   background:
     radial-gradient(ellipse at 22% 70%, rgba(0, 0, 0, .25), rgba(0, 0, 0, 0) 40%),
-    linear-gradient(180deg, #fbf3ea 0 6px, #e4cfbf 6px 9px, #6c3142 9px);
+    linear-gradient(180deg, var(--wood-lt) 0 6px, var(--wood-dk) 6px 9px, var(--back-2) 9px);
   box-shadow: 0 -4px 10px rgba(30, 10, 20, .3);
 }
-/* the open doors, folded back at each side */
+/* the doors: they swing open when she arrives and shut when she leaves */
 .door {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  z-index: 4;
-  width: 14px;
-  background: linear-gradient(90deg, #efe0d0, #fffaf4);
-  box-shadow: inset 0 0 0 3px #fbf6ef, inset 0 0 0 4px rgba(205, 171, 104, .7);
-  pointer-events: none;
+  top: -1px;
+  bottom: -1px;
+  z-index: 6;
+  width: 50%;
+  padding: 0;
+  border: 2px solid var(--gold);
+  background:
+    repeating-linear-gradient(180deg, rgba(0, 0, 0, .025) 0 3px, rgba(0, 0, 0, 0) 3px 9px),
+    linear-gradient(90deg, var(--wood-dk), var(--wood) 22%, var(--wood-lt) 55%, var(--wood) 85%, var(--wood-dk));
+  cursor: pointer;
+  backface-visibility: visible;
+  transition: background .5s;
 }
-.door.l { left: 0; }
-.door.r { right: 0; transform: scaleX(-1); }
+/* carved panels: a tall arched one and a small one below */
+.door::before, .door::after {
+  content: "";
+  position: absolute;
+  left: 13%;
+  right: 13%;
+  border: 1.5px solid var(--gold);
+  box-shadow: inset 0 0 0 4px rgba(255, 255, 255, .18), inset 0 0 0 5px rgba(205, 171, 104, .45);
+}
+.door::before { top: 5%; height: 58%; border-radius: 50% 50% 4px 4px / 16% 16% 4px 4px; }
+.door::after { bottom: 5%; height: 24%; border-radius: 4px; }
+.door.l { left: 0; transform-origin: 0 50%; transform: perspective(var(--persp)) rotateY(calc(var(--door-ang) * -1)); }
+.door.r { right: 0; transform-origin: 100% 50%; transform: perspective(var(--persp)) rotateY(var(--door-ang)); }
+.wardrobe.doors-shut .door { transform: perspective(var(--persp)) rotateY(0); }
+.wardrobe.doors-opening .door.l { animation: doorL .85s cubic-bezier(.45, 0, .25, 1) both; }
+.wardrobe.doors-opening .door.r { animation: doorR .85s cubic-bezier(.45, 0, .25, 1) both; }
+.wardrobe.doors-closing .door.l { animation: doorL .8s cubic-bezier(.55, 0, .4, 1) reverse both; }
+.wardrobe.doors-closing .door.r { animation: doorR .8s cubic-bezier(.55, 0, .4, 1) reverse both; }
+@keyframes doorL { from { transform: perspective(var(--persp)) rotateY(0); } to { transform: perspective(var(--persp)) rotateY(calc(var(--door-ang) * -1)); } }
+@keyframes doorR { from { transform: perspective(var(--persp)) rotateY(0); } to { transform: perspective(var(--persp)) rotateY(var(--door-ang)); } }
+/* gold handles that glow softly */
+.knob {
+  position: absolute;
+  top: calc(50% - 16px);
+  width: 9px;
+  height: 32px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #8f6d33, #f3dea6 45%, #cdab68 70%, #8f6d33);
+  box-shadow: 0 0 0 1px rgba(143, 109, 51, .6), 0 0 8px rgba(255, 236, 190, .9);
+  animation: knobGlow 2.6s ease-in-out infinite;
+}
+.door.l .knob { right: 9%; }
+.door.r .knob { left: 9%; }
+@keyframes knobGlow { 50% { box-shadow: 0 0 0 1px rgba(143, 109, 51, .6), 0 0 16px 3px rgba(255, 236, 190, .95); } }
+/* "To the stage" tag hanging off the right handle */
+.door-tag {
+  position: absolute;
+  right: calc(var(--door-show) - 4px);
+  top: calc(50% + 10px);
+  z-index: 7;
+  padding: 3px 9px 4px;
+  border: 1px solid #cdab68;
+  border-radius: 3px;
+  background: #fbf6ef;
+  color: #7a3f52;
+  font: italic 600 13px/1.1 var(--serif);
+  white-space: nowrap;
+  transform: rotate(7deg);
+  transform-origin: 100% 0;
+  box-shadow: 0 2px 6px rgba(40, 18, 28, .35);
+  cursor: pointer;
+  transition: opacity .3s;
+}
+.door-tag::after { content: ""; position: absolute; right: -8px; top: 6px; width: 10px; height: 1px; background: #cdab68; transform: rotate(-35deg); }
+.wardrobe.doors-shut .door-tag, .wardrobe.doors-opening .door-tag, .wardrobe.doors-closing .door-tag { opacity: 0; pointer-events: none; }
+@media (hover: hover) { .door:hover .knob, .door-tag:hover { filter: brightness(1.08); } .door-tag:hover { transform: rotate(3deg) translateY(2px); } }
+/* paint pots on the shelf: tap one to repaint the wardrobe */
+.paints { position: absolute; left: 0; right: 0; bottom: 6px; display: flex; justify-content: center; gap: 8px; }
+.pot { width: 28px; height: 30px; padding: 0; border: 0; background: none; cursor: pointer; transition: transform .2s; }
+.pot svg { display: block; width: 100%; height: 100%; }
+.pot.on { transform: translateY(-4px); }
+.pot.on svg { filter: drop-shadow(0 0 4px #fff3d0); }
+@media (hover: hover) { .pot:hover { transform: translateY(-3px) rotate(-6deg); } }
 .nudge {
   position: absolute;
   top: 40%;
@@ -768,23 +876,8 @@ body {
   font: 400 28px/1 var(--serif);
   cursor: pointer;
 }
-.nudge.prev { left: 22px; }
-.nudge.next { right: 22px; }
-.to-stage {
-  flex: 0 0 auto;
-  margin-top: 12px;
-  min-height: 46px;
-  padding: 0 26px;
-  border: 0;
-  border-radius: 99px;
-  background: linear-gradient(180deg, #f3dea6, #cdab68 55%, #b08f4f);
-  color: #4a2f3d;
-  font: 500 11px var(--sans);
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  box-shadow: 0 0 0 1px rgba(255, 248, 239, .6) inset, 0 4px 12px rgba(61, 34, 54, .3);
-  cursor: pointer;
-}
+.nudge.prev { left: calc(var(--door-show) + 10px); }
+.nudge.next { right: calc(var(--door-show) + 10px); }
 
 /* one dress, brought forward */
 .look {
@@ -884,7 +977,7 @@ body {
   .wardrobe { padding: 22px 24px 18px; }
   .cornice h2 { font-size: 38px; }
   .inside { border-width: 12px 34px 0; }
-  .door { width: 34px; }
+  .wardrobe, .wardrobe[data-paint] { --persp: 5200px; --door-ang: 81deg; --door-show: 80px; }
   .hangers { padding: 0 60px; gap: 14px; scroll-snap-type: none; }
   .hanger { width: 230px; }
   .nudge { display: block; }
@@ -893,9 +986,11 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dress.settle, .tw, .pop, .bottle.pop, .burst, .pull .cord, .stage.reveal .sway { animation: none; }
+  .dress.settle, .tw, .pop, .bottle.pop, .burst, .pull .cord, .stage.reveal .sway, .shoes .rib, .shoes .glint { animation: none !important; }
   .stage.reveal .fly { animation: none; opacity: 0; }
   .feather { animation: none; opacity: 0; }
   .drape { transition: none; }
+  .wardrobe .door { animation: none !important; }
+  .knob { animation: none; }
   .look-card { animation: none; }
 }
