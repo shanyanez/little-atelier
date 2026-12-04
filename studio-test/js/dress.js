@@ -353,10 +353,11 @@
     var be = x.bodice.edges, se = x.sleeves.edges, ke = x.skirt.edges, s = '';
     var mirror = function (inner) { return inner + '<g transform="translate(300,0) scale(-1,1)">' + inner + '</g>'; };
     // lace first (it sits under pearls), then pearls, then bows on top
-    if (has['lace:hem']) s += laceOn(ke.hem, false);
+    // hem trims swing with the skirt at the curtain call
+    var hem = (has['lace:hem'] ? laceOn(ke.hem, false) : '') + (has['pearls:hem'] ? pearlsOn(ke.hem, p) : '');
+    if (hem) s += '<g class="sway">' + hem + '</g>';
     if (has['lace:cuffs']) s += mirror(laceOn(se.cuff, false));
     if (has['lace:neck']) s += laceOn(edgePoints(be.neck), true);
-    if (has['pearls:hem']) s += pearlsOn(ke.hem, p);
     if (has['pearls:cuffs']) s += mirror(pearlsOn(se.cuff, p));
     if (has['pearls:waist']) s += pearlsOn(be.waist, p);
     if (has['pearls:neck']) s += pearlsOn(edgePoints(be.neck), p);
@@ -372,7 +373,7 @@
     var x = parts(opts);
     var s = defs(p) + drawForm(p);
     s += '<g class="dress" filter="url(#' + p + 'drop)">';
-    s += drawPiece(x.skirt, x.hexK, p, false, 'k', x.prK);
+    s += '<g class="sway">' + drawPiece(x.skirt, x.hexK, p, false, 'k', x.prK) + '</g>';
     s += drawPiece(x.sleeves, x.hexS, p, false, 's', x.prS) + drawPiece(x.sleeves, x.hexS, p, true, 's', x.prS);
     s += drawPiece(x.bodice, x.hexB, p, false, 'b', x.prB);
     if (x.bodice.lacing) s += drawLacing(x.hexB);

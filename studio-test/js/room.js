@@ -67,6 +67,12 @@
     s += '<rect x="-800" y="' + top + '" width="' + (W + 1600) + '" height="40" fill="url(#st_floorShine)"/>';
     // a pool of light where the dress stands
     s += '<ellipse cx="195" cy="458" rx="150" ry="34" fill="url(#st_pool)"/>';
+    return s;
+  }
+
+  // the stage lip and footlights (drawn in front of the drop curtain)
+  function footlights() {
+    var s = '';
     // stage lip and footlights
     s += '<rect x="-800" y="500" width="' + (W + 1600) + '" height="8" fill="#b8848a"/>';
     s += '<rect x="-800" y="508" width="' + (W + 1600) + '" height="600" fill="#4a2f3d"/>';
@@ -143,14 +149,122 @@
     '</defs>';
   }
 
+  /*
+   * The drop curtain for the curtain call: deep velvet pleats, a gold braid
+   * and fringe along the hem. It falls straight, then rises gathering into
+   * swags (festoons) with little tassels, like a real theatre curtain.
+   * Drawn once; setDropCurtain moves it.
+   */
+  var SWAG = 78; // a fifth of the stage, so one swag hangs centred over the dress
+  function dropCurtain() {
+    var s = '<g id="dc" visibility="hidden" aria-hidden="true"><defs>' +
+      '<linearGradient id="dc_pleatG" x1="0" y1="0" x2="1" y2="0">' +
+        '<stop offset="0" stop-color="#6c3142"/><stop offset=".2" stop-color="#8d4859"/><stop offset=".42" stop-color="#c17e8b"/>' +
+        '<stop offset=".52" stop-color="#d69ca7"/><stop offset=".64" stop-color="#ad6b79"/><stop offset=".86" stop-color="#7f3e4e"/><stop offset="1" stop-color="#6c3142"/></linearGradient>' +
+      '<pattern id="dc_pleat" width="30" height="40" patternUnits="userSpaceOnUse"><rect width="30" height="40" fill="url(#dc_pleatG)"/></pattern>' +
+      '<linearGradient id="dc_pleat2G" x1="0" y1="0" x2="1" y2="0">' +
+        '<stop offset="0" stop-color="#3d1424" stop-opacity=".5"/><stop offset=".3" stop-color="#3d1424" stop-opacity="0"/>' +
+        '<stop offset=".6" stop-color="#ffe6ea" stop-opacity=".12"/><stop offset="1" stop-color="#3d1424" stop-opacity=".5"/></linearGradient>' +
+      '<pattern id="dc_pleat2" x="11" width="47" height="40" patternUnits="userSpaceOnUse"><rect width="47" height="40" fill="url(#dc_pleat2G)"/></pattern>' +
+      // velvet pile: fine vertical streaks
+      '<filter id="dc_noiseF" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9 .035" numOctaves="2" seed="4" stitchTiles="stitch"/>' +
+        '<feColorMatrix values="0 0 0 0 .2  0 0 0 0 .06  0 0 0 0 .1  0 0 0 1.6 -.55"/></filter>' +
+      '<pattern id="dc_grain" width="120" height="120" patternUnits="userSpaceOnUse"><rect width="120" height="120" filter="url(#dc_noiseF)"/></pattern>' +
+      '<linearGradient id="dc_shade" x1="0" y1="' + TOP + '" x2="0" y2="500" gradientUnits="userSpaceOnUse">' +
+        '<stop offset="0" stop-color="#2b1020" stop-opacity=".5"/><stop offset=".3" stop-color="#2b1020" stop-opacity="0"/>' +
+        '<stop offset=".8" stop-color="#ffd9a8" stop-opacity="0"/><stop offset="1" stop-color="#ffd9a8" stop-opacity=".28"/></linearGradient>' +
+      '<path id="dc_shape"/>' +
+    '</defs>';
+    s += '<use href="#dc_shape" fill="url(#dc_pleat)"/>';
+    s += '<use href="#dc_shape" fill="url(#dc_pleat2)"/>';
+    s += '<use href="#dc_shape" fill="url(#dc_grain)" opacity=".55"/>';
+    s += '<use href="#dc_shape" fill="url(#dc_shade)"/>';
+    // gathered folds above the hem as it rises
+    s += '<path id="dc_rucheDk" fill="none" stroke="#3d1424" stroke-width="7" stroke-linecap="round"/>';
+    s += '<path id="dc_rucheLt" fill="none" stroke="#f3c4cc" stroke-width="1.6" stroke-linecap="round"/>';
+    // bullion fringe and a gold braid along the hem
+    s += '<path id="dc_fringe" fill="none" stroke="#d6b26c" stroke-width="12" stroke-dasharray="1.3 1.5"/>';
+    s += '<path id="dc_fringeEnd" fill="none" stroke="#a9843f" stroke-width="2.4" stroke-dasharray="1.3 1.5"/>';
+    s += '<path id="dc_braid" fill="none" stroke="' + GOLD + '" stroke-width="5"/>';
+    s += '<path id="dc_braidLt" fill="none" stroke="#f6e3b0" stroke-width="1.2" stroke-dasharray="3 2"/>';
+    s += '<path id="dc_tassels" fill="' + GOLD + '"/>';
+    return s + '</g>';
+  }
+
+  // D: where the hem is (y), or null to hide; f: how gathered into swags (0..1)
+  function setDropCurtain(svg, D, f) {
+    var g = svg && svg.querySelector('#dc');
+    if (!g) return;
+    if (D == null) { g.setAttribute('visibility', 'hidden'); return; }
+    g.setAttribute('visibility', 'visible');
+    var sag = 34 * f, x0 = -330, x1 = 720, step = 6;
+    function pts(k, off) {
+      var out = [];
+      for (var x = x0; x <= x1; x += step) {
+        var t = ((x % SWAG) + SWAG) % SWAG / SWAG;
+        out.push([x, D - off + sag * k * Math.sin(Math.PI * t)]);
+      }
+      return out;
+    }
+    function line(p, dy) {
+      return 'M' + p.map(function (q) { return q[0] + ',' + (q[1] + dy).toFixed(1); }).join(' L');
+    }
+    var edge = pts(1, 0);
+    var body = 'M-800,' + (TOP - 1200) + ' L1190,' + (TOP - 1200) + ' L1190,' + D.toFixed(1);
+    for (var i = edge.length - 1; i >= 0; i--) body += ' L' + edge[i][0] + ',' + edge[i][1].toFixed(1);
+    body += ' L-800,' + D.toFixed(1) + ' Z';
+    g.querySelector('#dc_shape').setAttribute('d', body);
+    g.querySelector('#dc_shade').setAttribute('y2', (D + sag).toFixed(1));
+    var dk = '', lt = '';
+    if (f > 0.02) {
+      for (var j = 1; j <= 3; j++) {
+        var r = pts(1 - .22 * j, j * 15);
+        dk += line(r, 0) + ' ';
+        lt += line(r, -3.5) + ' ';
+      }
+    }
+    var rd = g.querySelector('#dc_rucheDk'), rl = g.querySelector('#dc_rucheLt');
+    rd.setAttribute('d', dk); rd.setAttribute('stroke-opacity', (.3 * f).toFixed(2));
+    rl.setAttribute('d', lt); rl.setAttribute('stroke-opacity', (.45 * f).toFixed(2));
+    g.querySelector('#dc_fringe').setAttribute('d', line(edge, 7));
+    g.querySelector('#dc_fringeEnd').setAttribute('d', line(edge, 13));
+    g.querySelector('#dc_braid').setAttribute('d', line(edge, 0));
+    g.querySelector('#dc_braidLt').setAttribute('d', line(edge, -.5));
+    var ts = '';
+    if (f > 0.3) {
+      var h = 18 * Math.min(1, (f - .3) / .5);
+      for (var x = -312; x <= 702; x += SWAG) {
+        var ty = D + 1;
+        ts += 'M' + (x - 3.5) + ',' + ty + ' a3.5,3.5 0 1,1 7,0 Z';
+        ts += 'M' + (x - 2.2) + ',' + (ty + 2) + ' L' + (x + 2.2) + ',' + (ty + 2) + ' L' + (x + 5) + ',' + (ty + 2 + h).toFixed(1) +
+          ' Q' + x + ',' + (ty + 4 + h).toFixed(1) + ' ' + (x - 5) + ',' + (ty + 2 + h).toFixed(1) + ' Z';
+      }
+    }
+    g.querySelector('#dc_tassels').setAttribute('d', ts);
+  }
+
   /* dressOpts: what to put on the form */
   // the curtain call: a shower of sparkles and rose petals around the dress
+  // the house lights dim and the spotlight lands on the dress
+  function showtimeBack() {
+    return '<g class="burst"><rect x="-800" y="' + (TOP - 900) + '" width="' + (W + 1600) + '" height="2000" fill="#2a1424" opacity=".3"/>' +
+      '<path d="M176,' + TOP + ' L214,' + TOP + ' L300,470 L90,470 Z" fill="url(#st_beam)"/>' +
+      '<ellipse cx="195" cy="300" rx="120" ry="160" fill="#fff4ea" opacity=".22" filter="url(#st_glow)"/>' +
+      '<ellipse cx="195" cy="458" rx="120" ry="26" fill="url(#st_pool)"/></g>';
+  }
+
   function showtime() {
     var s = '<g class="burst">', seed = 7;
     function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
     for (var i = 0; i < 16; i++) {
       var x = 70 + rnd() * 250, y = 110 + rnd() * 260, sc = .45 + rnd() * .8;
       s += star4(x.toFixed(1), y.toFixed(1), sc.toFixed(2), i % 4 ? '#fff8e8' : '#f3dea6', 'tw' + (i % 3 ? ' tw' + (i % 3 + 1) : ''));
+    }
+    // sparks that fly out from the dress at the reveal
+    for (var k = 0; k < 14; k++) {
+      var a = k / 14 * Math.PI * 2 + .3, r = 90 + rnd() * 70;
+      s += '<g transform="translate(195,290)"><g class="fly" style="--dx:' + (Math.cos(a) * r).toFixed(0) + 'px;--dy:' + (Math.sin(a) * r * 1.2).toFixed(0) +
+        'px;animation-delay:' + (rnd() * .35).toFixed(2) + 's">' + star4(0, 0, (.5 + rnd() * .6).toFixed(2), k % 3 ? '#fff8e8' : '#f3dea6', '') + '</g></g>';
     }
     var petal = 'M0,-7 C5,-5 6,3 0,8 C-6,3 -5,-5 0,-7 Z';
     [[60, .9, 0], [120, .7, 1], [180, 1, 2], [240, .8, 3], [300, .9, 1], [340, .7, 2], [30, .8, 3], [270, .6, 0]].forEach(function (q, i) {
@@ -162,14 +276,16 @@
 
   function renderRoom(dressOpts, isShowtime) {
     var s = '<svg class="room" viewBox="0 ' + TOP + ' ' + W + ' ' + (H - TOP) + '" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A stage with a moonlit lake backdrop and your dress on a dress form">';
-    s += stageDefs() + backdrop() + floor() + spotlight();
+    s += stageDefs() + backdrop() + floor();
+    s += isShowtime ? showtimeBack() : spotlight();
     s += '<svg x="' + (195 - 150 * 0.94) + '" y="' + (458 - 400 * 0.94) + '" width="' + (300 * 0.94) + '" height="' + (420 * 0.94) + '" viewBox="0 0 300 420" overflow="visible">' +
       window.Atelier.dressMarkup(dressOpts) + '</svg>';
-    if (isShowtime) s += showtime();
-    s += curtain(false) + curtain(true) + valance() + feathers();
     s += '<g class="dress-sparkles">' + star4(128, 190, .8, '#fff8e8', 'tw') + star4(262, 300, .7, '#fff8e8', 'tw tw2') + star4(250, 186, .55, '#fff8e8', 'tw tw3') + '</g>';
+    if (isShowtime) s += showtime();
+    s += curtain(false) + curtain(true) + dropCurtain() + footlights() + valance() + feathers();
     return s + '</svg>';
   }
 
   window.Atelier.renderRoom = renderRoom;
+  window.Atelier.setDropCurtain = setDropCurtain;
 })();

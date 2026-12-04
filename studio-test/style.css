@@ -358,57 +358,88 @@ body {
 .zoom button:disabled { opacity: .35; cursor: default; }
 
 /* ---------- curtain call ---------- */
-.finish {
+/* the gold pull cord: pull it down (or tap it) for the curtain call.
+   The rope runs up past the top of the stage, so pulling just shows more of it. */
+.pull {
   position: absolute;
-  left: 50%;
-  bottom: 28px;
+  top: -170px;
+  right: 16px;
   z-index: 3;
-  transform: translateX(-50%);
-  min-height: 42px;
-  padding: 0 18px;
+  padding: 0;
   border: 0;
-  border-radius: 99px;
-  background: linear-gradient(180deg, #f3dea6, #cdab68 55%, #b08f4f);
-  color: #4a2f3d;
-  font: 500 11px var(--sans);
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  box-shadow: 0 0 0 1px rgba(255, 248, 239, .6) inset, 0 4px 14px rgba(61, 34, 54, .4), 0 0 18px rgba(243, 222, 166, .45);
-  cursor: pointer;
+  background: none;
+  cursor: grab;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .55s cubic-bezier(.3, 1.7, .5, 1);
 }
-.finish span { color: #fff8ef; }
-.finish:disabled { opacity: .5; }
-
-/* the house curtains that close and open again */
-.curtain-l, .curtain-r {
+.pull.held { transition: none; cursor: grabbing; }
+.pull:focus-visible { outline: none; }
+.pull:focus-visible .tassel { filter: drop-shadow(0 0 4px #fff3d0) drop-shadow(0 3px 4px rgba(40, 18, 28, .45)); }
+.pull .cord {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 0;
+  animation: cordSway 5s ease-in-out infinite;
+}
+.pull .rope {
+  display: block;
+  width: 6px;
+  height: calc(170px + clamp(70px, 14vh, 150px));
+  border-radius: 3px;
+  background: repeating-linear-gradient(-58deg, #8f6d33 0 1.6px, #f3dea6 1.6px 4px, #cdab68 4px 6.4px);
+  box-shadow: 1px 1px 2px rgba(40, 18, 28, .45);
+}
+.pull .tassel { display: block; width: 34px; height: 66px; margin-top: -3px; filter: drop-shadow(0 3px 4px rgba(40, 18, 28, .45)); }
+.pull .tag {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 51%;
-  z-index: 4;
-  pointer-events: none;
-  background:
-    linear-gradient(180deg, rgba(61, 28, 42, .35), rgba(61, 28, 42, 0) 30%, rgba(61, 28, 42, .3)),
-    repeating-linear-gradient(90deg, #8f5260 0, #c98a93 11px, #d9a2aa 15px, #b0707c 22px, #8f5260 30px);
-  box-shadow: 0 0 30px rgba(40, 18, 28, .55);
-  transition: transform 1s cubic-bezier(.6, .05, .3, 1);
+  right: 34px;
+  bottom: 30px;
+  padding: 3px 9px 4px;
+  border: 1px solid #cdab68;
+  border-radius: 3px;
+  background: #fbf6ef;
+  color: #7a3f52;
+  font: italic 600 14px/1.1 var(--serif);
+  white-space: nowrap;
+  transform: rotate(-7deg);
+  transform-origin: 100% 50%;
+  box-shadow: 0 2px 6px rgba(40, 18, 28, .35);
 }
-.curtain-l { left: 0; transform: translateX(-104%); border-right: 3px solid #cdab68; }
-.curtain-r { right: 0; transform: translateX(104%); border-left: 3px solid #cdab68; }
-.stage.curtains-closed .curtain-l, .stage.curtains-closed .curtain-r { transform: translateX(0); }
-.stage.curtains-closed .finish, .stage.curtains-closed .undo, .stage.curtains-closed .zoom { opacity: 0; }
+.pull .tag::after { /* the thread tying the tag to the tassel */
+  content: "";
+  position: absolute;
+  right: -11px;
+  top: 50%;
+  width: 11px;
+  height: 1px;
+  background: #cdab68;
+}
+@keyframes cordSway { 0%, 100% { transform: rotate(.5deg); } 50% { transform: rotate(-.5deg); } }
+.stage.performing .pull { pointer-events: none; }
+.stage.performing .undo, .stage.performing .zoom { opacity: 0; pointer-events: none; }
+.undo, .zoom { transition: opacity .4s; }
 .sign { z-index: 5; }
 
-/* the dress twirls: a gentle sway with a little turn */
-.dress.twirl { animation: twirl 1.9s ease-in-out; }
-@keyframes twirl {
-  0% { transform: rotate(0) scaleX(1); }
-  18% { transform: rotate(3deg) scaleX(.9); }
-  38% { transform: rotate(-3deg) scaleX(1); }
-  58% { transform: rotate(2deg) scaleX(.93); }
-  80% { transform: rotate(-1deg) scaleX(1); }
-  100% { transform: rotate(0) scaleX(1); }
+/* the reveal: the skirt swings like real fabric (the bodice stays still) */
+.sway { transform-box: view-box; transform-origin: 150px 172px; }
+.stage.reveal .sway { animation: sway 2.8s cubic-bezier(.4, 0, .3, 1); }
+@keyframes sway {
+  0% { transform: skewX(0); }
+  16% { transform: skewX(2.6deg); }
+  36% { transform: skewX(-2deg); }
+  56% { transform: skewX(1.3deg); }
+  76% { transform: skewX(-.6deg); }
+  100% { transform: skewX(0); }
+}
+/* sparks fly out from the dress */
+.fly { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.stage.reveal .fly { animation: fly 1.6s cubic-bezier(.2, .7, .3, 1) both; }
+@keyframes fly {
+  0% { opacity: 0; transform: translate(0, 0) scale(.2); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.1) rotate(45deg); }
 }
 .burst { animation: burstIn 1.2s ease-out both; }
 @keyframes burstIn { from { opacity: 0; } to { opacity: 1; } }
@@ -549,13 +580,12 @@ body {
   .prints { gap: 14px 6px; }
   .undo { bottom: 16px; left: 16px; }
   .zoom { bottom: 16px; right: 16px; }
-  .finish { bottom: 16px; }
   .bravo { align-items: center; }
   .trims { height: auto; padding: 18px 12px; gap: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dress.settle, .dress.twirl, .tw, .pop, .bottle.pop, .burst { animation: none; }
-  .curtain-l, .curtain-r { transition: none; }
+  .dress.settle, .tw, .pop, .bottle.pop, .burst, .pull .cord, .stage.reveal .sway { animation: none; }
+  .stage.reveal .fly { animation: none; opacity: 0; }
   .feather { animation: none; opacity: 0; }
 }
