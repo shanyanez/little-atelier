@@ -19,60 +19,70 @@
   };
 
   var COLORS = [
-    { id: 'stargazer', name: 'Stargazer', hex: '#e6b3ba' },
-    { id: 'rosewood',  name: 'Rosewood',  hex: '#a5636b' },
-    { id: 'sage',      name: 'Sage',      hex: '#9dae8b' },
-    { id: 'dusk',      name: 'Dusk Blue', hex: '#8ca2b4' },
-    { id: 'plum',      name: 'Plum',      hex: '#5d4257' },
-    { id: 'oat',       name: 'Oat',       hex: '#e8dcc5' },
-    { id: 'marigold',  name: 'Marigold',  hex: '#c99b4b' },
-    { id: 'ink',       name: 'Ink',       hex: '#34323e' }
+    { id: 'stargazer', name: 'Stargazer',   hex: '#f2b4c6' },
+    { id: 'bubblegum', name: 'Bubblegum',   hex: '#f78fbd' },
+    { id: 'dollhouse', name: 'Dollhouse',   hex: '#e14f93' },
+    { id: 'cherry',    name: 'Cherry Gloss', hex: '#cf3550' },
+    { id: 'peach',     name: 'Peach Fizz',  hex: '#ffbf9e' },
+    { id: 'butter',    name: 'Butter',      hex: '#ffe08a' },
+    { id: 'mint',      name: 'Mint Chip',   hex: '#9fe3c6' },
+    { id: 'babyblue',  name: 'Baby Blue',   hex: '#9ccbf2' },
+    { id: 'lilac',     name: 'Lilac Dream', hex: '#c3a9ef' },
+    { id: 'pearl',     name: 'Pearl',       hex: '#fbf2f4' },
+    { id: 'chrome',    name: 'Chrome',      hex: '#c3c7d6' },
+    { id: 'midnight',  name: 'Midnight',    hex: '#2e2547' }
   ];
 
-  // Each piece: shape (filled), lines (soft darker folds/seams),
-  // stitches (little dashed handmade stitches).
+  // Each piece: shape (filled), folds (light + shadow bands),
+  // stitches (little dashed top-stitching), box (crop for sticker thumbnails).
   var PIECES = {
     bodice: [
       {
-        id: 'rounded', name: 'Rounded',
-        shape: 'M112,90 Q150,126 188,90 L194,118 Q182,142 176,172 L124,172 Q118,142 106,118 Z',
-        lines: ['M132,110 Q128,140 136,172', 'M168,110 Q172,140 164,172'],
-        stitches: ['M116,95 Q150,126 184,95', 'M127,167 L173,167']
+        id: 'rounded', name: 'Sweetie',
+        shape: 'M112,90 Q150,128 188,90 L194,118 Q182,142 176,172 L124,172 Q118,142 106,118 Z',
+        folds: ['M131,112 Q127,142 135,172', 'M169,112 Q173,142 165,172'],
+        stitches: ['M116,95 Q150,127 184,95', 'M127,168 L173,168'],
+        box: '98 80 104 112'
       },
       {
-        id: 'laced', name: 'Laced',
+        id: 'laced', name: 'Corset',
         shape: 'M112,90 L124,90 L130,112 L170,112 L176,90 L188,90 L194,118 Q182,142 176,172 L150,186 L124,172 Q118,142 106,118 Z',
-        lines: ['M134,116 Q130,146 138,176', 'M166,116 Q170,146 162,176'],
+        folds: ['M134,116 Q130,146 138,176', 'M166,116 Q170,146 162,176'],
         stitches: ['M117,95 L126,95 L133,116 L167,116 L174,95 L183,95', 'M128,169 L150,181 L172,169'],
-        lacing: true
+        lacing: true,
+        box: '98 80 104 112'
       }
     ],
     sleeves: [
       {
-        id: 'puff', name: 'Puff',
-        shape: 'M114,90 C96,76 70,88 72,112 C73,130 92,136 105,126 Q100,120 106,116 Z',
-        lines: ['M101,86 Q90,104 97,128', 'M87,89 Q79,108 86,131'],
-        stitches: ['M78,124 Q90,134 102,126']
+        id: 'puff', name: 'Bubble',
+        shape: 'M114,90 C96,74 68,86 70,112 C71,132 92,138 105,127 Q100,120 106,116 Z',
+        folds: ['M100,86 Q88,104 96,128', 'M86,88 Q76,108 84,132'],
+        stitches: ['M76,126 Q90,137 103,128'],
+        box: '62 74 56 70'
       },
       {
-        id: 'long', name: 'Bishop',
-        shape: 'M114,90 C97,84 87,96 85,112 L68,214 C64,232 76,242 90,240 L100,240 C110,236 110,226 105,219 L108,124 Q106,119 106,116 Z',
-        lines: ['M96,104 L82,214', 'M102,130 L96,214'],
-        stitches: ['M71,222 Q88,230 106,222']
+        id: 'long', name: 'Angel',
+        shape: 'M114,90 C97,84 87,96 85,112 L66,212 C60,234 76,246 92,243 L101,242 C112,238 111,226 105,219 L108,124 Q106,119 106,116 Z',
+        folds: ['M96,104 L80,226', 'M103,128 L97,226'],
+        stitches: ['M69,224 Q88,233 107,223'],
+        box: '56 80 64 170'
       }
     ],
     skirt: [
       {
-        id: 'aline', name: 'A-line',
-        shape: 'M124,172 L176,172 L216,352 Q150,370 84,352 Z',
-        lines: ['M140,188 Q132,280 120,360', 'M160,188 Q168,280 180,360', 'M150,188 L150,362'],
-        stitches: ['M90,345 Q150,362 210,345']
+        id: 'aline', name: 'Swing',
+        shape: 'M124,172 L176,172 C186,232 206,300 218,350 Q201,362 184,357 Q167,368 150,362 Q133,368 116,357 Q99,362 82,350 C94,300 114,232 124,172 Z',
+        folds: ['M138,180 Q128,280 116,357', 'M150,182 L150,362', 'M162,180 Q172,280 184,357'],
+        stitches: ['M88,344 Q150,364 212,344'],
+        box: '70 164 160 212'
       },
       {
-        id: 'full', name: 'Full',
-        shape: 'M124,172 L176,172 C200,200 238,282 246,352 Q232,366 214,358 Q198,372 182,362 Q166,374 150,364 Q134,374 118,362 Q102,372 86,358 Q68,366 54,352 C62,282 100,200 124,172 Z',
-        lines: ['M132,180 Q100,270 86,358', 'M142,180 Q126,270 118,362', 'M158,180 Q174,270 182,362', 'M168,180 Q200,270 214,358'],
-        stitches: ['M60,346 Q150,364 240,346']
+        id: 'full', name: 'Princess',
+        shape: 'M124,172 L176,172 C198,186 232,242 244,330 C248,348 240,358 228,356 Q214,370 197,362 Q181,374 165,365 Q150,374 135,365 Q119,374 103,362 Q86,370 72,356 C60,358 52,348 56,330 C68,242 102,186 124,172 Z',
+        folds: ['M130,180 Q96,270 72,356', 'M140,182 Q122,272 103,362', 'M150,182 L150,368', 'M160,182 Q178,272 197,362', 'M170,180 Q204,270 228,356'],
+        stitches: ['M62,342 Q150,366 238,342'],
+        box: '46 164 208 216'
       }
     ]
   };
@@ -87,8 +97,9 @@
     var c = a.map(function (v, i) { return Math.round(v + (b[i] - v) * amt); });
     return '#' + c.map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('');
   }
-  function dark(hex, amt) { return mix(hex, '#2a1c22', amt); }
-  function light(hex, amt) { return mix(hex, '#fff8ee', amt); }
+  // shadows lean plum, not grey, so the colours stay juicy
+  function dark(hex, amt) { return mix(hex, '#4a1838', amt); }
+  function light(hex, amt) { return mix(hex, '#ffffff', amt); }
   function colorHex(id) {
     for (var i = 0; i < COLORS.length; i++) if (COLORS[i].id === id) return COLORS[i].hex;
     return COLORS[0].hex;
@@ -102,47 +113,116 @@
   // ---- drawing ----
   var uid = 0;
 
-  function drawPiece(piece, hex, p, mirror) {
+  function defs(p) {
+    return '<defs>' +
+      '<filter id="' + p + 'blur" filterUnits="userSpaceOnUse" x="0" y="0" width="300" height="420"><feGaussianBlur stdDeviation="2.6"/></filter>' +
+      '<filter id="' + p + 'soft" filterUnits="userSpaceOnUse" x="0" y="0" width="300" height="420"><feGaussianBlur stdDeviation="5"/></filter>' +
+      // satin sheen: light from the upper left, shade on the right
+      '<linearGradient id="' + p + 'sheen" x1="0" y1="0" x2="1" y2=".35">' +
+        '<stop offset="0" stop-color="#fff" stop-opacity=".38"/>' +
+        '<stop offset=".3" stop-color="#fff" stop-opacity=".06"/>' +
+        '<stop offset=".62" stop-color="#000" stop-opacity="0"/>' +
+        '<stop offset="1" stop-color="#3a0f2a" stop-opacity=".3"/>' +
+      '</linearGradient>' +
+      '<linearGradient id="' + p + 'sheenM" x1="1" y1="0" x2="0" y2=".35">' +
+        '<stop offset="0" stop-color="#fff" stop-opacity=".38"/>' +
+        '<stop offset=".3" stop-color="#fff" stop-opacity=".06"/>' +
+        '<stop offset=".62" stop-color="#000" stop-opacity="0"/>' +
+        '<stop offset="1" stop-color="#3a0f2a" stop-opacity=".3"/>' +
+      '</linearGradient>' +
+      '<linearGradient id="' + p + 'chrome" x1="0" y1="0" x2="1" y2="0">' +
+        '<stop offset="0" stop-color="#9aa0b4"/><stop offset=".35" stop-color="#ffffff"/>' +
+        '<stop offset=".55" stop-color="#cfd3e0"/><stop offset="1" stop-color="#7d8299"/>' +
+      '</linearGradient>' +
+      '<filter id="' + p + 'drop" filterUnits="userSpaceOnUse" x="-20" y="0" width="340" height="440"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#8a1f55" flood-opacity=".35"/></filter>' +
+      '<radialGradient id="' + p + 'velvet" cx=".4" cy=".3" r=".8">' +
+        '<stop offset="0" stop-color="#ffe3ee"/><stop offset="1" stop-color="#f2a9c6"/>' +
+      '</radialGradient>' +
+    '</defs>';
+  }
+
+  function drawPiece(piece, hex, p, mirror, key) {
     var t = mirror ? ' transform="translate(300,0) scale(-1,1)"' : '';
-    var edge = dark(hex, 0.35);
+    var clip = p + key + (mirror ? 'M' : '');
     var s = '<g' + t + '>';
-    s += '<path d="' + piece.shape + '" fill="' + hex + '" stroke="' + edge + '" stroke-width="1.2" stroke-linejoin="round"/>';
-    // soft light from the upper left
-    s += '<path d="' + piece.shape + '" fill="url(#' + p + (mirror ? 'shadeM' : 'shade') + ')"/>';
-    (piece.lines || []).forEach(function (d) {
-      s += '<path d="' + d + '" fill="none" stroke="' + dark(hex, 0.3) + '" stroke-opacity=".45" stroke-width="1.4" stroke-linecap="round"/>';
+    s += '<clipPath id="' + clip + '"><path d="' + piece.shape + '"/></clipPath>';
+    s += '<path d="' + piece.shape + '" fill="' + hex + '"/>';
+    s += '<g clip-path="url(#' + clip + ')">';
+    s += '<path d="' + piece.shape + '" fill="url(#' + p + (mirror ? 'sheenM' : 'sheen') + ')"/>';
+    // folds: a soft shadow band with a bright satin highlight beside it
+    (piece.folds || []).forEach(function (d, i) {
+      s += '<path d="' + d + '" fill="none" stroke="' + dark(hex, 0.55) + '" stroke-opacity=".38" stroke-width="7" transform="translate(4,0)" filter="url(#' + p + 'blur)"/>';
+      s += '<path d="' + d + '" fill="none" stroke="#fff" stroke-opacity="' + (i === 0 ? '.62' : '.4') + '" stroke-width="4" filter="url(#' + p + 'blur)"/>';
     });
+    // inner rim shadow gives the piece roundness
+    s += '<path d="' + piece.shape + '" fill="none" stroke="' + dark(hex, 0.6) + '" stroke-opacity=".45" stroke-width="10" filter="url(#' + p + 'soft)"/>';
+    s += '</g>';
+    s += '<path d="' + piece.shape + '" fill="none" stroke="' + dark(hex, 0.5) + '" stroke-opacity=".7" stroke-width="1.1" stroke-linejoin="round"/>';
     (piece.stitches || []).forEach(function (d) {
-      s += '<path d="' + d + '" fill="none" stroke="' + light(hex, 0.55) + '" stroke-opacity=".8" stroke-width=".9" stroke-dasharray="3 2.5" stroke-linecap="round"/>';
+      s += '<path d="' + d + '" fill="none" stroke="' + light(hex, 0.75) + '" stroke-opacity=".9" stroke-width="1" stroke-dasharray="3 2.4" stroke-linecap="round"/>';
     });
     s += '</g>';
     return s;
   }
 
   function drawLacing(hex) {
-    var cord = '#efe2c4', s = '';
+    var ribbon = '#fff4f8', s = '';
     for (var y = 122; y < 172; y += 10) {
-      s += '<path d="M144,' + y + ' L156,' + (y + 8) + ' M156,' + y + ' L144,' + (y + 8) + '" stroke="' + cord + '" stroke-width="1.3" stroke-linecap="round"/>';
-      s += '<circle cx="143.5" cy="' + y + '" r="1.3" fill="' + dark(hex, 0.5) + '"/><circle cx="156.5" cy="' + y + '" r="1.3" fill="' + dark(hex, 0.5) + '"/>';
+      s += '<path d="M144,' + y + ' L156,' + (y + 8) + ' M156,' + y + ' L144,' + (y + 8) + '" stroke="' + ribbon + '" stroke-width="1.6" stroke-linecap="round"/>';
+      s += '<circle cx="143.5" cy="' + y + '" r="1.5" fill="#fff" stroke="' + dark(hex, 0.5) + '" stroke-width=".6"/><circle cx="156.5" cy="' + y + '" r="1.5" fill="#fff" stroke="' + dark(hex, 0.5) + '" stroke-width=".6"/>';
     }
+    // a little bow at the top
+    s += '<path d="M150,118 C142,110 136,116 141,121 C144,124 148,121 150,118 C152,121 156,124 159,121 C164,116 158,110 150,118 Z" fill="' + ribbon + '" stroke="' + dark(hex, 0.4) + '" stroke-width=".6"/>';
+    s += '<circle cx="150" cy="118" r="2" fill="' + ribbon + '" stroke="' + dark(hex, 0.4) + '" stroke-width=".6"/>';
     return s;
   }
 
-  function drawForm() {
-    var linen = '#d8c9ad', wood = '#6e5240';
+  function drawForm(p) {
     return '' +
-      // shadow on the floor
-      '<ellipse cx="150" cy="402" rx="104" ry="9" fill="#3a2a22" opacity=".18"/>' +
-      // stand
-      '<path d="M150,372 L112,402 M150,372 L188,402 M150,372 L150,404" stroke="' + wood + '" stroke-width="5" stroke-linecap="round"/>' +
-      '<rect x="146.5" y="196" width="7" height="180" rx="3" fill="' + wood + '"/>' +
-      // torso
-      '<path d="M141,80 Q122,85 111,92 Q104,104 108,118 Q118,142 125,174 L123,200 Q150,208 177,200 L175,174 Q182,142 192,118 Q196,104 189,92 Q178,85 159,80 Z" fill="' + linen + '" stroke="#b9a685" stroke-width="1"/>' +
-      // neck + cap
-      '<rect x="141" y="58" width="18" height="26" fill="' + linen + '" stroke="#b9a685" stroke-width="1"/>' +
-      '<ellipse cx="150" cy="58" rx="15" ry="5" fill="' + wood + '"/>' +
-      '<rect x="148" y="44" width="4" height="12" rx="2" fill="' + wood + '"/>' +
-      '<circle cx="150" cy="43" r="4" fill="#b8925a"/>';
+      // glossy pedestal
+      '<ellipse cx="150" cy="404" rx="62" ry="10" fill="#c94f86"/>' +
+      '<ellipse cx="150" cy="400" rx="62" ry="10" fill="#f47bb0"/>' +
+      '<ellipse cx="138" cy="397" rx="30" ry="3" fill="#fff" opacity=".45"/>' +
+      // chrome pole
+      '<rect x="146" y="196" width="8" height="204" rx="4" fill="url(#' + p + 'chrome)"/>' +
+      // velvet torso
+      '<path d="M141,80 Q122,85 111,92 Q104,104 108,118 Q118,142 125,174 L123,200 Q150,208 177,200 L175,174 Q182,142 192,118 Q196,104 189,92 Q178,85 159,80 Z" fill="url(#' + p + 'velvet)" stroke="#e48db2" stroke-width="1"/>' +
+      '<rect x="141" y="58" width="18" height="26" fill="url(#' + p + 'velvet)" stroke="#e48db2" stroke-width="1"/>' +
+      // chrome cap and a little star on top
+      '<ellipse cx="150" cy="58" rx="15" ry="5" fill="url(#' + p + 'chrome)"/>' +
+      '<rect x="148" y="42" width="4" height="14" rx="2" fill="url(#' + p + 'chrome)"/>' +
+      '<path d="M150,28 L153,36 L161,37 L155,42 L157,50 L150,46 L143,50 L145,42 L139,37 L147,36 Z" fill="#ffd86b" stroke="#e0a93a" stroke-width="1"/>';
+  }
+
+  function parts(opts) {
+    var c = opts.colors || {};
+    return {
+      hexB: colorHex(c.bodice || opts.color),
+      hexS: colorHex(c.sleeves || opts.color),
+      hexK: colorHex(c.skirt || opts.color),
+      bodice: find('bodice', opts.bodice),
+      sleeves: find('sleeves', opts.sleeves),
+      skirt: find('skirt', opts.skirt)
+    };
+  }
+
+  /* The dress pieces only (no <svg> wrapper), so the room can place it. */
+  function dressMarkup(opts) {
+    var p = 'd' + (uid++) + '_';
+    var x = parts(opts);
+    var s = defs(p) + drawForm(p);
+    s += '<g class="dress" filter="url(#' + p + 'drop)">';
+    s += drawPiece(x.skirt, x.hexK, p, false, 'k');
+    s += drawPiece(x.sleeves, x.hexS, p, false, 's') + drawPiece(x.sleeves, x.hexS, p, true, 's');
+    s += drawPiece(x.bodice, x.hexB, p, false, 'b');
+    if (x.bodice.lacing) s += drawLacing(x.hexB);
+    s += '</g>';
+    if (opts.showJoins) {
+      Object.keys(JOINS).forEach(function (k) {
+        s += '<circle cx="' + JOINS[k][0] + '" cy="' + JOINS[k][1] + '" r="3" fill="#7a2cff" stroke="#fff" stroke-width="1"/>';
+      });
+    }
+    return s;
   }
 
   /*
@@ -151,46 +231,23 @@
    *       showJoins: true draws the joining points (for the combo page).
    */
   function renderDress(opts) {
-    var p = 'd' + (uid++) + '_';
-    var c = opts.colors || {};
-    var hexB = colorHex(c.bodice || opts.color);
-    var hexS = colorHex(c.sleeves || opts.color);
-    var hexK = colorHex(c.skirt || opts.color);
-    var bodice = find('bodice', opts.bodice);
-    var sleeves = find('sleeves', opts.sleeves);
-    var skirt = find('skirt', opts.skirt);
-
-    var s = '<svg class="dress-svg" viewBox="0 0 300 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dress on a dress form">';
-    s += '<defs>' +
-      '<linearGradient id="' + p + 'shade" x1="0" y1="0" x2="1" y2="0.25">' +
-        '<stop offset="0" stop-color="#fff" stop-opacity=".22"/>' +
-        '<stop offset=".38" stop-color="#fff" stop-opacity="0"/>' +
-        '<stop offset=".7" stop-color="#000" stop-opacity="0"/>' +
-        '<stop offset="1" stop-color="#000" stop-opacity=".2"/>' +
-      '</linearGradient>' +
-      // mirrored pieces flip the gradient too, so flip it back
-      '<linearGradient id="' + p + 'shadeM" x1="1" y1="0" x2="0" y2="0.25">' +
-        '<stop offset="0" stop-color="#fff" stop-opacity=".22"/>' +
-        '<stop offset=".38" stop-color="#fff" stop-opacity="0"/>' +
-        '<stop offset=".7" stop-color="#000" stop-opacity="0"/>' +
-        '<stop offset="1" stop-color="#000" stop-opacity=".2"/>' +
-      '</linearGradient>' +
-    '</defs>';
-    s += drawForm();
-    s += '<g class="dress">';
-    s += drawPiece(skirt, hexK, p, false);
-    s += drawPiece(sleeves, hexS, p, false) + drawPiece(sleeves, hexS, p, true);
-    s += drawPiece(bodice, hexB, p, false);
-    if (bodice.lacing) s += drawLacing(hexB);
-    s += '</g>';
-    if (opts.showJoins) {
-      Object.keys(JOINS).forEach(function (k) {
-        s += '<circle cx="' + JOINS[k][0] + '" cy="' + JOINS[k][1] + '" r="3" fill="#d1344b" stroke="#fff" stroke-width="1"/>';
-      });
-    }
-    s += '</svg>';
-    return s;
+    return '<svg class="dress-svg" viewBox="0 0 300 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dress on a dress form">' +
+      dressMarkup(opts) + '</svg>';
   }
 
-  window.Atelier = { PIECES: PIECES, COLORS: COLORS, JOINS: JOINS, renderDress: renderDress, colorHex: colorHex };
+  /* A single piece on its own, cropped tight: used for the sticker choices. */
+  function renderPiece(part, id, colorId) {
+    var p = 'd' + (uid++) + '_';
+    var piece = find(part, id), hex = colorHex(colorId);
+    var s = '<svg viewBox="' + piece.box + '" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' + defs(p);
+    s += drawPiece(piece, hex, p, false, 'x');
+    if (piece.lacing) s += drawLacing(hex);
+    return s + '</svg>';
+  }
+
+  window.Atelier = {
+    PIECES: PIECES, COLORS: COLORS, JOINS: JOINS,
+    renderDress: renderDress, renderPiece: renderPiece, dressMarkup: dressMarkup,
+    colorHex: colorHex, dark: dark, light: light
+  };
 })();

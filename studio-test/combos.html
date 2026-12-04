@@ -7,18 +7,18 @@
   <title>Check every combo</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    body { padding: 12px; }
-    h1 { font-size: 1.2rem; margin: 4px 0 2px; }
+    body { padding: 12px; background: var(--blush); }
+    h1 { font-family: var(--script); font-weight: 400; color: var(--hot); font-size: 1.6rem; margin: 4px 0 2px; }
     p.count { margin: 0 0 10px; font-style: italic; }
     .bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; align-items: center; }
     .bar button {
       font: inherit; font-size: .85rem; min-height: 40px; padding: 0 12px;
-      border: 2px solid transparent; border-radius: 8px; background: var(--paper-dark); color: var(--ink);
+      border: 2px solid transparent; border-radius: 8px; background: #fff; color: var(--ink);
     }
-    .bar button.on { border-color: var(--rose); }
+    .bar button.on { border-color: var(--hot); }
     .bar .dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; vertical-align: -2px; margin-right: 4px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
-    .cell { background: var(--paper-dark); border-radius: 10px; padding: 6px; text-align: center; font-size: .8rem; }
+    .cell { background: #fff; border-radius: 10px; padding: 6px; text-align: center; font-size: .8rem; }
     .cell svg { width: 100%; height: auto; display: block; }
   </style>
 </head>
