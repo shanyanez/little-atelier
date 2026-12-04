@@ -102,9 +102,11 @@
   document.getElementById('zoomFit').addEventListener('click', function () { zoom.fit(); });
 
   var showtime = false;
+  var curtainAt = null; // where the drop curtain hangs during the curtain call
   function drawRoom(wiggle) {
     room.innerHTML = A.renderRoom(dress, showtime);
     zoom.apply();
+    if (curtainAt) A.setDropCurtain(room.querySelector('svg.room'), curtainAt.D, curtainAt.f);
     if (wiggle) room.querySelector('.dress').classList.add('settle');
   }
 
@@ -239,21 +241,53 @@
   }
   function wait(ms) { return new Promise(function (r) { setTimeout(r, calm ? 0 : ms); }); }
 
+  // move the drop curtain over `ms`, calling fn(t) with t from 0 to 1
+  function animate(ms, fn) {
+    return new Promise(function (done) {
+      if (calm) { fn(1); done(); return; }
+      var t0 = performance.now();
+      function frame(now) {
+        var t = Math.min(1, (now - t0) / ms);
+        fn(t);
+        if (t < 1) requestAnimationFrame(frame); else done();
+      }
+      requestAnimationFrame(frame);
+    });
+  }
+  function hang(D, f) {
+    curtainAt = D == null ? null : { D: D, f: f };
+    A.setDropCurtain(room.querySelector('svg.room'), D, f);
+  }
+  var UP = -110, DOWN = 500; // hem fully raised (behind the valance) / resting on the stage lip
+
+  var performing = false;
   function curtainCall() {
-    finishBtn.disabled = true;
+    if (performing) return;
+    performing = true;
     zoom.fit();
-    stageEl.classList.add('curtains-closed');
-    wait(1000).then(function () {
+    stageEl.classList.add('performing');
+    // it falls: speeding up like a heavy curtain, then a soft little bounce
+    animate(900, function (t) { hang(UP + (DOWN - UP) * t * t, 0); }).then(function () {
+      return animate(420, function (t) {
+        var b = Math.sin(Math.PI * t) * (1 - t);
+        hang(DOWN - 14 * b, .25 * Math.sin(Math.PI * t));
+      });
+    }).then(function () {
+      // behind the curtain: the lights change
       showtime = true;
       drawRoom(false);
-      return wait(450);
+      return wait(650);
     }).then(function () {
-      stageEl.classList.remove('curtains-closed');
-      return wait(900);
+      // it rises, gathering into swags
+      var revealed = false;
+      return animate(2600, function (t) {
+        var e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        hang(DOWN + (UP - DOWN) * e, Math.min(1, t / .22));
+        if (!revealed && t > .42) { revealed = true; stageEl.classList.add('reveal'); }
+      });
     }).then(function () {
-      var g = room.querySelector('.dress');
-      if (g && !calm) g.classList.add('twirl');
-      return wait(1900);
+      hang(null);
+      return wait(1500);
     }).then(function () {
       nameInput.value = suggestName();
       document.getElementById('bravoDate').textContent = new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
@@ -269,11 +303,51 @@
     bravo.classList.remove('open');
     setTimeout(function () { bravo.hidden = true; }, calm ? 0 : 300);
     showtime = false;
+    stageEl.classList.remove('performing', 'reveal');
     drawRoom(false);
-    finishBtn.disabled = false;
+    performing = false;
   }
 
-  finishBtn.addEventListener('click', curtainCall);
+  // the cord: pull it down and let go, or just tap it
+  var pull = finishBtn, drag = null, PULL_MAX = 78;
+  function pullTo(px) { pull.style.transform = px ? 'translateY(' + px + 'px)' : ''; }
+  pull.addEventListener('pointerdown', function (e) {
+    if (performing) return;
+    e.preventDefault();
+    drag = { id: e.pointerId, y0: e.clientY, dy: 0 };
+    pull.classList.add('held');
+    try { pull.setPointerCapture(e.pointerId); } catch (err) { /* older browsers */ }
+  });
+  pull.addEventListener('pointermove', function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var dy = Math.max(0, e.clientY - drag.y0);
+    drag.dy = dy;
+    pullTo(dy < 50 ? dy : Math.min(PULL_MAX, 50 + (dy - 50) * .4)); // gets heavier near the end
+  });
+  function letGo(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var pulled = drag.dy;
+    drag = null;
+    pull.classList.remove('held');
+    if (e.type === 'pointercancel') { pullTo(0); return; }
+    if (pulled < 30) tug(); else { pullTo(0); curtainCall(); }
+  }
+  pull.addEventListener('pointerup', letGo);
+  pull.addEventListener('pointercancel', letGo);
+  // a tap gives the cord a little tug for her
+  function tug() {
+    pull.classList.add('held');
+    pullTo(0);
+    requestAnimationFrame(function () {
+      pull.classList.remove('held');
+      pull.style.transition = 'transform .16s ease-in';
+      pullTo(44);
+      setTimeout(function () { pull.style.transition = ''; pullTo(0); curtainCall(); }, 170);
+    });
+  }
+  // keyboard (Enter / Space)
+  pull.addEventListener('click', function (e) { if (e.detail === 0 && !performing) tug(); });
+
   document.getElementById('back').addEventListener('click', closeBravo);
   document.getElementById('shuffleName').addEventListener('click', function () { nameInput.value = suggestName(); });
   keepBtn.addEventListener('click', function () {

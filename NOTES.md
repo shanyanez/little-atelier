@@ -84,12 +84,18 @@
   Code in `studio-test/js/zoom.js` (changes the stage's viewBox, so it stays
   sharp). When Freestyle comes: one finger on a decoration moves the
   decoration, two fingers move the view.
-- **Step 1g (curtain call)**: a gold "Curtain call" button on the stage.
-  The velvet curtains close, then open on the dress in the spotlight with
-  sparkles and falling rose petals; the dress twirls. A "Bravo!" card shows
-  the date and a suggested ballet name (tap the arrow for another, or type
-  her own). "Add to scrapbook" saves the dress (kept in the browser);
-  "Keep designing" goes back to the studio.
+- **Step 1g (curtain call)**: a "Bravo!" card shows the date and a
+  suggested ballet name (tap the arrow for another, or type her own). "Add to
+  scrapbook" saves the dress (kept in the browser); "Keep designing" goes
+  back to the studio.
+- **Step 1g, take 2 (cuter curtain call)**: a gold rope with a tassel and a
+  "Curtain call" tag hangs at the side of the stage. Pull it down and let go
+  (or just tap it). A velvet drop curtain (pleats, velvet pile, gold braid and
+  fringe) falls with a soft bounce, then rises gathering into swags with
+  little tassels. Behind it the house lights dim and the spotlight finds the
+  dress; sparkles fly out and the skirt swings like real fabric (the bodice
+  stays still, no more squashing). Code: `dropCurtain` / `setDropCurtain` in
+  `room.js`, the cord and timing in `app.js`.
 - Tried other art styles (ink & cel, watercolor sketch) in a test page; Nez
   preferred the current look, so the test was removed.
 
