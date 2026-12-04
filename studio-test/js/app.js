@@ -351,18 +351,118 @@
   document.getElementById('back').addEventListener('click', closeBravo);
   document.getElementById('shuffleName').addEventListener('click', function () { nameInput.value = suggestName(); });
   keepBtn.addEventListener('click', function () {
-    var book = [];
-    try { book = JSON.parse(localStorage.getItem(SCRAPBOOK_KEY)) || []; } catch (e) { /* empty */ }
+    var book = readBook();
     book.push({
       id: Date.now(),
       name: nameInput.value.trim() || suggestName(),
       date: new Date().toISOString(),
       dress: JSON.parse(JSON.stringify(dress))
     });
-    try { localStorage.setItem(SCRAPBOOK_KEY, JSON.stringify(book)); } catch (e) { /* private mode */ }
+    writeBook(book);
     keepBtn.disabled = true;
     keepBtn.textContent = 'In your scrapbook';
     savedNote.hidden = false;
+  });
+
+  // ---------- scrapbook ----------
+  var bookEl = document.getElementById('book');
+  var pagesEl = document.getElementById('pages');
+  var lookEl = document.getElementById('look');
+  var looking = null; // the scrapbook entry shown large
+  var TILTS = [-1.6, 1.1, -.6, 1.7, -1.2, .7];
+
+  function readBook() {
+    try { return JSON.parse(localStorage.getItem(SCRAPBOOK_KEY)) || []; } catch (e) { return []; }
+  }
+  function writeBook(book) {
+    try { localStorage.setItem(SCRAPBOOK_KEY, JSON.stringify(book)); } catch (e) { /* private mode */ }
+  }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function longDate(iso) { return new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' }); }
+  function shortDate(iso) { return new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }); }
+
+  function drawBook() {
+    var book = readBook();
+    document.getElementById('bookCount').textContent = book.length === 1 ? 'One dress' : book.length ? book.length + ' dresses' : '';
+    pagesEl.hidden = false;
+    lookEl.hidden = true;
+    if (!book.length) {
+      pagesEl.innerHTML = '<p class="empty">Your scrapbook is waiting for its first dress.' +
+        '<small>When a dress is finished, pull the gold tassel</small></p>';
+      return;
+    }
+    // newest first
+    pagesEl.innerHTML = book.slice().reverse().map(function (e, i) {
+      return '<button class="photo" data-id="' + e.id + '" style="--tilt:' + TILTS[i % TILTS.length] + 'deg">' +
+        '<span class="shot">' + A.renderDress(e.dress) + '</span>' +
+        '<span class="name">' + esc(e.name) + '</span><span class="when">' + shortDate(e.date) + '</span></button>';
+    }).join('');
+  }
+
+  function showLook(id) {
+    looking = readBook().filter(function (e) { return String(e.id) === String(id); })[0];
+    if (!looking) return;
+    document.getElementById('lookPhoto').innerHTML = '<span class="shot">' + A.renderDress(looking.dress) + '</span>';
+    document.getElementById('lookName').textContent = looking.name;
+    document.getElementById('lookDate').textContent = longDate(looking.date);
+    document.getElementById('removeRow').hidden = false;
+    document.getElementById('confirmRow').hidden = true;
+    pagesEl.hidden = true;
+    lookEl.hidden = false;
+    bookEl.scrollTop = 0;
+  }
+
+  function openBook() {
+    zoom.fit();
+    drawBook();
+    bookEl.hidden = false;
+    bookEl.scrollTop = 0;
+    requestAnimationFrame(function () { bookEl.classList.add('open'); });
+    document.getElementById('closeBook').focus();
+  }
+  function closeBook() {
+    bookEl.classList.remove('open');
+    setTimeout(function () { bookEl.hidden = true; }, calm ? 0 : 300);
+  }
+
+  document.getElementById('openBook').addEventListener('click', openBook);
+  document.getElementById('bravoBook').addEventListener('click', function () { closeBravo(); openBook(); });
+  document.getElementById('closeBook').addEventListener('click', closeBook);
+  pagesEl.addEventListener('click', function (e) {
+    var b = e.target.closest('.photo');
+    if (b) showLook(b.dataset.id);
+  });
+  document.getElementById('backToBook').addEventListener('click', drawBook);
+  // put the saved dress back on the form (Undo can bring back the one before)
+  document.getElementById('again').addEventListener('click', function () {
+    if (!looking) return;
+    remember();
+    var copy = JSON.parse(JSON.stringify(looking.dress));
+    Object.keys(copy).forEach(function (k) { dress[k] = copy[k]; });
+    save();
+    closeBook();
+    drawRoom(true);
+    drawOptions();
+    drawUndo();
+  });
+  document.getElementById('remove').addEventListener('click', function () {
+    document.getElementById('removeRow').hidden = true;
+    document.getElementById('confirmRow').hidden = false;
+  });
+  document.getElementById('removeNo').addEventListener('click', function () {
+    document.getElementById('removeRow').hidden = false;
+    document.getElementById('confirmRow').hidden = true;
+  });
+  document.getElementById('removeYes').addEventListener('click', function () {
+    if (!looking) return;
+    writeBook(readBook().filter(function (e) { return String(e.id) !== String(looking.id); }));
+    looking = null;
+    drawBook();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (!bookEl.hidden) { if (!lookEl.hidden) drawBook(); else closeBook(); }
+    else if (!bravo.hidden) closeBravo();
   });
 
   drawRoom(false);

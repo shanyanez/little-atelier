@@ -9,12 +9,13 @@
   <title>The Little Atelier</title>
   <link rel="preload" href="fonts/cormorant-garamond-latin-600-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/jost-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
   <main class="app">
     <section class="stage">
       <div id="room"></div>
+      <button class="open-book" id="openBook" aria-label="Open your scrapbook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3,5.5 C6,4 9,4 12,6 C15,4 18,4 21,5.5 L21,19 C18,17.6 15,17.6 12,19.5 C9,17.6 6,17.6 3,19 Z M12,6 L12,19.5" /></svg><span>Scrapbook</span></button>
       <button class="undo" id="undo" aria-label="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9,5 L3,10 L9,15 L9,11.5 C14,11 18,12.5 20,18 C20,11.5 16,8 9,8.5 Z"/></svg><span>Undo</span></button>
       <button class="pull" id="finish" aria-label="Curtain call: pull the cord">
         <span class="cord">
@@ -67,13 +68,37 @@
         <button class="primary" id="keep">Add to scrapbook</button>
         <button class="secondary" id="back">Keep designing</button>
       </div>
-      <p class="saved" id="savedNote" hidden>&#10022; Saved to your scrapbook &#10022;</p>
+      <p class="saved" id="savedNote" hidden>&#10022; Saved to your scrapbook &#10022; <button class="link" id="bravoBook">Open scrapbook</button></p>
     </div>
   </div>
 
-  <script src="js/dress.js?v=12"></script>
-  <script src="js/room.js?v=12"></script>
-  <script src="js/zoom.js?v=12"></script>
-  <script src="js/app.js?v=12"></script>
+  <section class="book" id="book" role="dialog" aria-modal="true" aria-labelledby="bookTitle" hidden>
+    <div class="album">
+      <header class="book-head">
+        <p class="eyebrow">The Little Atelier</p>
+        <h2 id="bookTitle">My Scrapbook</h2>
+        <p class="count" id="bookCount"></p>
+        <button class="close" id="closeBook" aria-label="Close the scrapbook">&times;</button>
+      </header>
+      <div class="pages" id="pages"></div>
+      <div class="look" id="look" hidden>
+        <div class="look-photo" id="lookPhoto"></div>
+        <p class="eyebrow">Tonight&rsquo;s performance</p>
+        <h3 id="lookName"></h3>
+        <p class="date" id="lookDate"></p>
+        <div class="actions">
+          <button class="primary" id="again">Make it again</button>
+          <button class="secondary" id="backToBook">Back to scrapbook</button>
+        </div>
+        <p class="remove-row" id="removeRow"><button class="link" id="remove">Take it out of the scrapbook</button></p>
+        <p class="remove-row" id="confirmRow" hidden>Take this dress out? <button class="link strong" id="removeYes">Yes</button> &middot; <button class="link" id="removeNo">Keep it</button></p>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/dress.js?v=13"></script>
+  <script src="js/room.js?v=13"></script>
+  <script src="js/zoom.js?v=13"></script>
+  <script src="js/app.js?v=13"></script>
 </body>
 </html>
