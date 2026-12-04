@@ -42,6 +42,7 @@
         shape: 'M112,90 Q150,128 188,90 L194,118 Q182,142 176,172 L124,172 Q118,142 106,118 Z',
         folds: ['M131,112 Q127,142 135,172', 'M169,112 Q173,142 165,172'],
         stitches: ['M116,95 Q150,127 184,95', 'M127,168 L173,168'],
+        edges: { neck: 'Q:113,92 150,128 187,92', waist: [[124,172], [176,172]], neckMid: [150, 110], waistMid: [150, 173] },
         box: '98 80 104 112'
       },
       {
@@ -50,6 +51,7 @@
         folds: ['M134,116 Q130,146 138,176', 'M166,116 Q170,146 162,176'],
         stitches: ['M117,95 L126,95 L133,116 L167,116 L174,95 L183,95', 'M128,169 L150,181 L172,169'],
         lacing: true,
+        edges: { neck: [[113,91], [124,91], [130,112], [170,112], [176,91], [187,91]], waist: [[124,172], [150,186], [176,172]], neckMid: [150, 113], waistMid: [150, 183] },
         box: '98 80 104 112'
       }
     ],
@@ -59,6 +61,7 @@
         shape: 'M114,90 C96,74 68,86 70,112 C71,132 92,138 105,127 Q100,120 106,116 Z',
         folds: ['M100,86 Q88,104 96,128', 'M86,88 Q76,108 84,132'],
         stitches: ['M76,126 Q90,137 103,128'],
+        edges: { cuff: [[72,120], [78,130], [90,135], [104,127]] },
         box: '62 74 56 70'
       },
       {
@@ -66,6 +69,7 @@
         shape: 'M114,90 C97,84 87,96 85,112 L66,212 C60,234 76,246 92,243 L101,242 C112,238 111,226 105,219 L108,124 Q106,119 106,116 Z',
         folds: ['M96,104 L80,226', 'M103,128 L97,226'],
         stitches: ['M69,224 Q88,233 107,223'],
+        edges: { cuff: [[66,229], [72,239], [84,243], [96,242], [106,237]] },
         box: '56 80 64 170'
       }
     ],
@@ -75,6 +79,7 @@
         shape: 'M124,172 L176,172 C186,232 206,300 218,350 Q201,362 184,357 Q167,368 150,362 Q133,368 116,357 Q99,362 82,350 C94,300 114,232 124,172 Z',
         folds: ['M138,180 Q128,280 116,357', 'M150,182 L150,362', 'M162,180 Q172,280 184,357'],
         stitches: ['M88,344 Q150,364 212,344'],
+        edges: { hem: [[82,350], [99,359], [116,357], [133,366], [150,362], [167,366], [184,357], [201,359], [218,350]] },
         box: '70 164 160 212'
       },
       {
@@ -82,6 +87,7 @@
         shape: 'M124,172 L176,172 C198,186 232,242 244,330 C248,348 240,358 228,356 Q214,370 197,362 Q181,374 165,365 Q150,374 135,365 Q119,374 103,362 Q86,370 72,356 C60,358 52,348 56,330 C68,242 102,186 124,172 Z',
         folds: ['M130,180 Q96,270 72,356', 'M140,182 Q122,272 103,362', 'M150,182 L150,368', 'M160,182 Q178,272 197,362', 'M170,180 Q204,270 228,356'],
         stitches: ['M62,342 Q150,366 238,342'],
+        edges: { hem: [[55,348], [72,357], [86,358], [103,364], [118,362], [135,369], [150,364], [165,369], [182,362], [197,366], [214,358], [228,357], [245,348]] },
         box: '46 164 208 216'
       },
       {
@@ -90,6 +96,7 @@
         folds: ['M140,178 Q100,196 64,218', 'M146,180 Q122,202 110,225', 'M150,180 L150,223', 'M154,180 Q178,202 190,225', 'M160,178 Q200,196 236,218'],
         stitches: ['M46,210 Q150,232 254,210'],
         underlayer: true,
+        edges: { hem: [[33,209], [40,217], [64,219], [94,221], [126,222], [150,223], [174,222], [206,221], [236,219], [260,217], [267,209]] },
         box: '24 166 252 72'
       }
     ]
@@ -185,6 +192,7 @@
         '<stop offset=".55" stop-color="#cfab62"/><stop offset="1" stop-color="#83632c"/>' +
       '</linearGradient>' +
       '<filter id="' + p + 'drop" filterUnits="userSpaceOnUse" x="-20" y="0" width="340" height="440"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#8a1f55" flood-opacity=".35"/></filter>' +
+      '<radialGradient id="' + p + 'pearl" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f1e9ee"/><stop offset="1" stop-color="#c9bccb"/></radialGradient>' +
       '<radialGradient id="' + p + 'velvet" cx=".4" cy=".3" r=".8">' +
         '<stop offset="0" stop-color="#fbeeec"/><stop offset="1" stop-color="#e2bfc0"/>' +
       '</radialGradient>' +
@@ -267,6 +275,90 @@
     };
   }
 
+  // ---- trims: pearls, lace and bows that follow each piece's real edges ----
+  var TRIMS = [
+    { id: 'pearls', name: 'Pearls', spots: ['neck', 'waist', 'cuffs', 'hem'] },
+    { id: 'lace', name: 'Lace', spots: ['neck', 'cuffs', 'hem'] },
+    { id: 'bow', name: 'Satin Bow', spots: ['neck', 'waist'] }
+  ];
+  var SPOTS = { neck: 'Neckline', waist: 'Waist', cuffs: 'Cuffs', hem: 'Hem' };
+
+  // an edge is a list of points, or 'Q:x0,y0 cx,cy x1,y1' for a curve
+  function edgePoints(e) {
+    if (typeof e !== 'string') return e;
+    var n = e.slice(2).split(' ').map(function (q) { return q.split(',').map(Number); }), pts = [];
+    for (var i = 0; i <= 16; i++) {
+      var t = i / 16, u = 1 - t;
+      pts.push([u * u * n[0][0] + 2 * u * t * n[1][0] + t * t * n[2][0], u * u * n[0][1] + 2 * u * t * n[1][1] + t * t * n[2][1]]);
+    }
+    return pts;
+  }
+  // evenly spaced points along a polyline
+  function along(pts, gap) {
+    var out = [pts[0]], carry = 0;
+    for (var i = 0; i < pts.length - 1; i++) {
+      var a = pts[i], b = pts[i + 1], len = Math.hypot(b[0] - a[0], b[1] - a[1]), d = gap - carry;
+      while (d <= len) { out.push([a[0] + (b[0] - a[0]) * d / len, a[1] + (b[1] - a[1]) * d / len]); d += gap; }
+      carry = len - (d - gap);
+    }
+    return out;
+  }
+
+  function pearlsOn(pts, p) {
+    return along(pts, 5.2).map(function (q) {
+      return '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="2.3" fill="url(#' + p + 'pearl)" stroke="#b7a6b4" stroke-width=".35"/>';
+    }).join('');
+  }
+
+  // little scallops of lace hanging off the edge; up = true for necklines
+  function laceOn(pts, up) {
+    var q = along(pts, 6), dir = up ? -1 : 1, d = 'M' + q[0][0].toFixed(1) + ',' + q[0][1].toFixed(1), holes = '';
+    for (var i = 0; i < q.length - 1; i++) {
+      var a = q[i], b = q[i + 1], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+      var nx = -(b[1] - a[1]), ny = b[0] - a[0], nl = Math.hypot(nx, ny) || 1;
+      nx /= nl; ny /= nl; if (ny * dir < 0) { nx = -nx; ny = -ny; }
+      d += ' Q' + (mx + nx * 9).toFixed(1) + ',' + (my + ny * 9).toFixed(1) + ' ' + b[0].toFixed(1) + ',' + b[1].toFixed(1);
+      holes += '<circle cx="' + (mx + nx * 3.2).toFixed(1) + '" cy="' + (my + ny * 3.2).toFixed(1) + '" r=".9" fill="#d8c6c2" opacity=".9"/>';
+    }
+    for (var j = q.length - 1; j >= 0; j--) d += ' L' + q[j][0].toFixed(1) + ',' + q[j][1].toFixed(1);
+    return '<path d="' + d + ' Z" fill="#fffaf3" fill-opacity=".95" stroke="#e2d2cb" stroke-width=".6" stroke-linejoin="round"/>' + holes +
+      '<polyline points="' + q.map(function (r) { return r[0].toFixed(1) + ',' + r[1].toFixed(1); }).join(' ') + '" fill="none" stroke="#efe4dc" stroke-width="1.6"/>';
+  }
+
+  function bowAt(x, y, sc, color, p) {
+    var edge = dark(color, 0.35), hi = light(color, 0.6);
+    return '<g transform="translate(' + x + ',' + y + ') scale(' + sc + ')">' +
+      '<path d="M-2,3 C-6,14 -10,22 -8,32 L-3,31 C-4,22 -1,14 1,4 Z" fill="' + color + '" stroke="' + edge + '" stroke-width=".7"/>' +
+      '<path d="M2,3 C6,14 11,21 10,31 L5,32 C5,22 1,14 -1,4 Z" fill="' + color + '" stroke="' + edge + '" stroke-width=".7"/>' +
+      '<path d="M0,0 C-8,-12 -22,-8 -18,3 C-15,11 -6,7 0,0 Z" fill="' + color + '" stroke="' + edge + '" stroke-width=".8"/>' +
+      '<path d="M0,0 C8,-12 22,-8 18,3 C15,11 6,7 0,0 Z" fill="' + color + '" stroke="' + edge + '" stroke-width=".8"/>' +
+      '<path d="M-3,-1 C-8,-7 -15,-6 -15,-1" fill="none" stroke="' + hi + '" stroke-width="1.4" stroke-linecap="round" opacity=".9"/>' +
+      '<path d="M3,-1 C8,-7 15,-6 15,-1" fill="none" stroke="' + hi + '" stroke-width="1.4" stroke-linecap="round" opacity=".6"/>' +
+      '<ellipse cx="0" cy="0" rx="3.6" ry="3.2" fill="' + color + '" stroke="' + edge + '" stroke-width=".8"/>' +
+      '<ellipse cx="-1" cy="-1" rx="1.2" ry=".9" fill="' + hi + '"/>' +
+      '</g>';
+  }
+
+  function drawTrims(trims, x, p) {
+    if (!trims || !trims.length) return '';
+    var has = {};
+    trims.forEach(function (t) { has[t.type + ':' + t.spot] = true; });
+    var be = x.bodice.edges, se = x.sleeves.edges, ke = x.skirt.edges, s = '';
+    var mirror = function (inner) { return inner + '<g transform="translate(300,0) scale(-1,1)">' + inner + '</g>'; };
+    // lace first (it sits under pearls), then pearls, then bows on top
+    if (has['lace:hem']) s += laceOn(ke.hem, false);
+    if (has['lace:cuffs']) s += mirror(laceOn(se.cuff, false));
+    if (has['lace:neck']) s += laceOn(edgePoints(be.neck), true);
+    if (has['pearls:hem']) s += pearlsOn(ke.hem, p);
+    if (has['pearls:cuffs']) s += mirror(pearlsOn(se.cuff, p));
+    if (has['pearls:waist']) s += pearlsOn(be.waist, p);
+    if (has['pearls:neck']) s += pearlsOn(edgePoints(be.neck), p);
+    var bowColor = isPale(x.hexB) ? '#bf7f8c' : '#fbf6ef';
+    if (has['bow:waist']) s += bowAt(be.waistMid[0], be.waistMid[1], 0.85, bowColor, p);
+    if (has['bow:neck']) s += bowAt(be.neckMid[0], be.neckMid[1], 0.5, bowColor, p);
+    return s;
+  }
+
   /* The dress pieces only (no <svg> wrapper), so the room can place it. */
   function dressMarkup(opts) {
     var p = 'd' + (uid++) + '_';
@@ -277,6 +369,7 @@
     s += drawPiece(x.sleeves, x.hexS, p, false, 's', x.prS) + drawPiece(x.sleeves, x.hexS, p, true, 's', x.prS);
     s += drawPiece(x.bodice, x.hexB, p, false, 'b', x.prB);
     if (x.bodice.lacing) s += drawLacing(x.hexB);
+    s += drawTrims(opts.trims, x, p);
     s += '</g>';
     if (opts.showJoins) {
       Object.keys(JOINS).forEach(function (k) {
@@ -323,7 +416,7 @@
   window.Atelier = {
     PIECES: PIECES, COLORS: COLORS, JOINS: JOINS,
     renderDress: renderDress, renderPiece: renderPiece, dressMarkup: dressMarkup,
-    PRINTS: PRINTS, renderSwatch: renderSwatch,
+    PRINTS: PRINTS, renderSwatch: renderSwatch, TRIMS: TRIMS, SPOTS: SPOTS,
     colorHex: colorHex, dark: dark, light: light
   };
 })();
