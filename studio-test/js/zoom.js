@@ -71,6 +71,12 @@
     this.zoomAt(this.z * factor, r.left + r.width / 2, r.top + r.height / 2);
   };
 
+  // the view that fills the whole stage area (cropping the sides on a tall phone)
+  StageZoom.prototype.coverZ = function () {
+    var r = this.stage.getBoundingClientRect(), a = BOX.w / r.width, b = BOX.h / r.height;
+    return Math.max(a, b) / Math.min(a, b);
+  };
+
   StageZoom.prototype.fit = function () { this.z = 1; this.clamp(); this.apply(); };
 
   StageZoom.prototype.bind = function () {
@@ -89,7 +95,7 @@
     }
 
     st.addEventListener('pointerdown', function (e) {
-      if (e.target.closest('button')) return;
+      if (self.locked || e.target.closest('button')) return;
       self.pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
       try { st.setPointerCapture(e.pointerId); } catch (err) { /* older browsers */ }
       start();
@@ -123,6 +129,7 @@
 
     st.addEventListener('wheel', function (e) {
       e.preventDefault();
+      if (self.locked) return;
       self.zoomAt(self.z * Math.exp(-e.deltaY * 0.0015), e.clientX, e.clientY);
     }, { passive: false });
   };

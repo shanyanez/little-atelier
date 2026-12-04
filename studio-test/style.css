@@ -427,12 +427,8 @@ body {
 .pull { transition: transform .55s cubic-bezier(.3, 1.7, .5, 1), opacity .3s; }
 .stage.zoomed .pull { opacity: 0; pointer-events: none; }
 .stage.performing .side-tools, .stage.performing .shoes { opacity: 0; pointer-events: none; }
-/* on phones the menu slides away during the curtain call, so the stage fills the screen */
-@media not all and (min-width: 760px) and (min-aspect-ratio: 1/1) {
-  body.perform-full .vanity { display: none; }
-  body.menu-back .vanity { animation: menuBack .55s cubic-bezier(.3, 1.1, .5, 1); }
-}
-@keyframes menuBack { from { transform: translateY(100%); } }
+/* the title stays up during the curtain call, even though the view is zoomed to fill a phone */
+.stage.performing.zoomed .sign { opacity: 1; }
 .sign { z-index: 5; }
 
 /* the reveal: the skirt swings like real fabric (the bodice stays still) */

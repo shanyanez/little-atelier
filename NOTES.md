@@ -133,6 +133,11 @@
   the menu disappears while the curtain is down, so the curtain call fills
   the screen, and slides back up after "Keep designing"; tall stages get
   velvet above the valance and the curtain rises fully out of sight.
+- **Step 1l (smooth phone curtain call)**: on phones and iPads held upright,
+  pulling the tassel now glides the menu away while the stage gently zooms in
+  until it fills the whole screen; then the curtain falls. After "Keep
+  designing" the stage zooms back out and the menu glides back. The title
+  sign stays up during the show, and zooming is paused while it plays.
 - Tried other art styles (ink & cel, watercolor sketch) in a test page; Nez
   preferred the current look, so the test was removed.
 
