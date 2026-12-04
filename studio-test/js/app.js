@@ -92,8 +92,18 @@
     (target === 'all' ? PARTS : [target]).forEach(function (k) { dress[kind][k] = value; });
   }
 
+  // zoom and pan on the stage only
+  var zoom = new window.StageZoom(document.querySelector('.stage'), function (z) {
+    document.getElementById('zoomOut').disabled = z <= 1.001;
+    document.getElementById('zoomFit').disabled = z <= 1.001;
+  });
+  document.getElementById('zoomIn').addEventListener('click', function () { zoom.step(1.5); });
+  document.getElementById('zoomOut').addEventListener('click', function () { zoom.step(1 / 1.5); });
+  document.getElementById('zoomFit').addEventListener('click', function () { zoom.fit(); });
+
   function drawRoom(wiggle) {
     room.innerHTML = A.renderRoom(dress);
+    zoom.apply();
     if (wiggle) room.querySelector('.dress').classList.add('settle');
   }
 

@@ -78,6 +78,12 @@
   scallops, eyelet holes, picot dots). Quick taps no longer zoom the page on
   phones (double-tap zoom off). Pinch-zoom stays allowed (needed for
   decorating on a phone).
+- **Stage zoom**: pinch on the stage zooms only the stage (panel and page
+  stay still), up to 4×; one finger moves the view while zoomed; mouse wheel
+  zooms on laptops; +, − and Fit buttons. The title fades while zoomed.
+  Code in `studio-test/js/zoom.js` (changes the stage's viewBox, so it stays
+  sharp). When Freestyle comes: one finger on a decoration moves the
+  decoration, two fingers move the view.
 - Tried other art styles (ink & cel, watercolor sketch) in a test page; Nez
   preferred the current look, so the test was removed.
 
