@@ -272,27 +272,60 @@
   }
   var UP = -110, DOWN = 500; // hem fully raised (behind the valance) / resting on the stage lip
 
+  // On phones (menu below the stage) the menu glides away and the stage grows
+  // to fill the screen, while the view zooms gently to fill its new shape.
+  var vanityEl = document.querySelector('.vanity'), vanityH = 0;
+  function stacked() { return vanityEl.getBoundingClientRect().top >= stageEl.getBoundingClientRect().bottom - 40; }
+  function bigStage(full) {
+    var ms = calm ? 0 : 800;
+    if (full && !stacked()) return Promise.resolve();
+    if (!full && !vanityEl.style.height) return Promise.resolve();
+    var v = vanityEl.style;
+    if (full) {
+      vanityH = vanityEl.offsetHeight;
+      v.height = vanityH + 'px';
+      v.overflow = 'hidden';
+      void vanityEl.offsetWidth;
+    }
+    v.transition = 'height ' + ms + 'ms cubic-bezier(.45,0,.25,1), padding ' + ms + 'ms, margin ' + ms + 'ms, opacity ' + ms + 'ms';
+    if (full) { v.height = '0px'; v.paddingTop = '0px'; v.paddingBottom = '0px'; v.marginTop = '0px'; v.opacity = '0'; }
+    else { v.height = vanityH + 'px'; v.paddingTop = ''; v.paddingBottom = ''; v.marginTop = ''; v.opacity = ''; }
+    var z0 = zoom.z;
+    return animate(ms, function (t) {
+      var e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      var target = full ? zoom.coverZ() : 1;
+      zoom.z = z0 + (target - z0) * e;
+      zoom.cx = 195; zoom.cy = 225;
+      zoom.apply();
+    }).then(function () {
+      if (!full) { v.height = ''; v.overflow = ''; v.transition = ''; zoom.fit(); }
+    });
+  }
+
   var performing = false;
   function curtainCall() {
     if (performing) return;
     performing = true;
     zoom.fit();
+    zoom.locked = true;
     stageEl.classList.add('performing');
-    // it falls: speeding up like a heavy curtain, then a soft little bounce
-    animate(900, function (t) { hang(UP + (DOWN - UP) * t * t, 0); }).then(function () {
+    // the stage fills the phone, then the curtain falls:
+    // speeding up like a heavy curtain, then a soft little bounce
+    bigStage(true).then(function () {
+      return animate(900, function (t) { hang(UP + (DOWN - UP) * t * t, 0); });
+    }).then(function () {
       return animate(420, function (t) {
         var b = Math.sin(Math.PI * t) * (1 - t);
         hang(DOWN - 14 * b, .25 * Math.sin(Math.PI * t));
       });
     }).then(function () {
       // behind the curtain: the lights change (and on phones the stage takes the whole screen)
-      document.body.classList.add('perform-full');
       showtime = true;
       drawRoom(false);
       return wait(650);
     }).then(function () {
       // it rises, gathering into swags, until it is out of sight (tall phone stages show more above)
-      var r = stageEl.getBoundingClientRect(), top = zoom.toWorld(r.left, r.top, 1, zoom.cx, zoom.cy).y;
+      var r = stageEl.getBoundingClientRect(), top = zoom.toWorld(r.left, r.top, zoom.z, zoom.cx, zoom.cy).y;
       var up = Math.min(UP, top - 60);
       var revealed = false;
       return animate(2600, function (t) {
@@ -318,14 +351,14 @@
     bravo.classList.remove('open');
     setTimeout(function () { bravo.hidden = true; }, calm ? 0 : 300);
     showtime = false;
-    stageEl.classList.remove('performing', 'reveal');
-    if (document.body.classList.contains('perform-full')) {
-      document.body.classList.remove('perform-full');
-      document.body.classList.add('menu-back');
-      setTimeout(function () { document.body.classList.remove('menu-back'); }, 600);
-    }
+    stageEl.classList.remove('reveal');
     drawRoom(false);
-    performing = false;
+    // the menu glides back up and the view eases back to the whole stage
+    bigStage(false).then(function () {
+      stageEl.classList.remove('performing');
+      zoom.locked = false;
+      performing = false;
+    });
   }
 
   // the cord: pull it down and let go, or just tap it
