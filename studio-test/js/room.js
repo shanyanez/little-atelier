@@ -103,6 +103,9 @@
 
   function valance() {
     var y0 = TOP, y1 = TOP + 44, s = '';
+    // velvet above the valance, for tall screens where the stage shows more headroom
+    s += '<rect x="-800" y="' + (y0 - 1200) + '" width="' + (W + 1600) + '" height="1200" fill="' + VELVET_DK + '"/>';
+    s += '<rect x="-800" y="' + (y0 - 1200) + '" width="' + (W + 1600) + '" height="1200" fill="url(#st_folds)" opacity=".7"/>';
     var d = 'M-800,' + y0 + ' L1190,' + y0 + ' L1190,' + y1;
     for (var x = 1190; x > -800; x -= 65) d += ' Q' + (x - 32.5) + ',' + (y1 + 18) + ' ' + (x - 65) + ',' + y1;
     d += ' Z';

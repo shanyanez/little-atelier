@@ -285,16 +285,19 @@
         hang(DOWN - 14 * b, .25 * Math.sin(Math.PI * t));
       });
     }).then(function () {
-      // behind the curtain: the lights change
+      // behind the curtain: the lights change (and on phones the stage takes the whole screen)
+      document.body.classList.add('perform-full');
       showtime = true;
       drawRoom(false);
       return wait(650);
     }).then(function () {
-      // it rises, gathering into swags
+      // it rises, gathering into swags, until it is out of sight (tall phone stages show more above)
+      var r = stageEl.getBoundingClientRect(), top = zoom.toWorld(r.left, r.top, 1, zoom.cx, zoom.cy).y;
+      var up = Math.min(UP, top - 60);
       var revealed = false;
       return animate(2600, function (t) {
         var e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-        hang(DOWN + (UP - DOWN) * e, Math.min(1, t / .22));
+        hang(DOWN + (up - DOWN) * e, Math.min(1, t / .22));
         if (!revealed && t > .42) { revealed = true; stageEl.classList.add('reveal'); }
       });
     }).then(function () {
@@ -316,6 +319,11 @@
     setTimeout(function () { bravo.hidden = true; }, calm ? 0 : 300);
     showtime = false;
     stageEl.classList.remove('performing', 'reveal');
+    if (document.body.classList.contains('perform-full')) {
+      document.body.classList.remove('perform-full');
+      document.body.classList.add('menu-back');
+      setTimeout(function () { document.body.classList.remove('menu-back'); }, 600);
+    }
     drawRoom(false);
     performing = false;
   }
@@ -323,8 +331,11 @@
   // the cord: pull it down and let go, or just tap it
   var pull = finishBtn, drag = null, PULL_MAX = 78;
   function pullTo(px) { pull.style.transform = px ? 'translateY(' + px + 'px)' : ''; }
+  function boing() { pull.classList.remove('boing'); void pull.offsetWidth; pull.classList.add('boing'); }
+  pull.addEventListener('animationend', function (e) { if (e.animationName === 'tasselHop') pull.classList.remove('boing'); });
   pull.addEventListener('pointerdown', function (e) {
     if (performing) return;
+    boing();
     e.preventDefault();
     drag = { id: e.pointerId, y0: e.clientY, dy: 0 };
     pull.classList.add('held');
@@ -490,8 +501,20 @@
     { id: 'champagne', name: 'Champagne', hex: '#eedcbc' }, { id: 'lilac', name: 'Lilac', hex: '#dccbe8' },
     { id: 'lake', name: 'Lake Blue', hex: '#c9d9ea' }, { id: 'plum', name: 'Plum', hex: '#5b3549' }
   ];
-  var paint = 'ivory';
-  try { paint = localStorage.getItem(PAINT_KEY) || 'ivory'; } catch (e) { /* private mode */ }
+  var LININGS = [
+    { id: 'rose', name: 'Rose', hex: '#a35e6d' }, { id: 'blush', name: 'Blush', hex: '#dba7ae' },
+    { id: 'cream', name: 'Cream', hex: '#f1e6d8' }, { id: 'lilac', name: 'Lilac', hex: '#8a74ab' },
+    { id: 'lake', name: 'Lake Blue', hex: '#5a6e98' }, { id: 'plum', name: 'Plum', hex: '#5b3549' }
+  ];
+  var paint = { outside: 'ivory', inside: 'rose' }, paintPart = 'outside';
+  try {
+    var savedPaint = localStorage.getItem(PAINT_KEY);
+    if (savedPaint && savedPaint.charAt(0) === '{') {
+      var sp = JSON.parse(savedPaint);
+      if (sp.outside) paint.outside = sp.outside;
+      if (sp.inside) paint.inside = sp.inside;
+    } else if (savedPaint) paint.outside = savedPaint; // saved before there was an inside
+  } catch (e) { /* private mode */ }
   function pot(c) {
     return '<svg viewBox="0 0 28 30" aria-hidden="true">' +
       '<ellipse cx="14" cy="27.5" rx="11" ry="2" fill="#000" opacity=".25"/>' +
@@ -503,16 +526,27 @@
   }
   var paintsEl = document.getElementById('paints');
   function drawPaints() {
-    bookEl.dataset.paint = paint;
-    paintsEl.innerHTML = PAINTS.map(function (c) {
-      return '<button class="pot' + (c.id === paint ? ' on' : '') + '" data-paint="' + c.id + '" aria-label="Paint it ' + c.name + '" aria-pressed="' + (c.id === paint) + '">' + pot(c) + '</button>';
+    bookEl.dataset.paint = paint.outside;
+    bookEl.dataset.lining = paint.inside;
+    var list = paintPart === 'outside' ? PAINTS : LININGS, cur = paint[paintPart];
+    paintsEl.innerHTML = list.map(function (c) {
+      return '<button class="pot' + (c.id === cur ? ' on' : '') + '" data-paint="' + c.id + '" aria-label="Paint the ' + paintPart + ' ' + c.name + '" aria-pressed="' + (c.id === cur) + '">' + pot(c) + '</button>';
     }).join('');
+    Array.prototype.forEach.call(bookEl.querySelectorAll('[data-part]'), function (b) {
+      var on = b.dataset.part === paintPart;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on);
+    });
   }
+  bookEl.querySelector('.paint-part').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-part]');
+    if (b) { paintPart = b.dataset.part; drawPaints(); }
+  });
   paintsEl.addEventListener('click', function (e) {
     var b = e.target.closest('[data-paint]');
     if (!b) return;
-    paint = b.dataset.paint;
-    try { localStorage.setItem(PAINT_KEY, paint); } catch (err) { /* private mode */ }
+    paint[paintPart] = b.dataset.paint;
+    try { localStorage.setItem(PAINT_KEY, JSON.stringify(paint)); } catch (err) { /* private mode */ }
     drawPaints();
   });
   drawPaints();
@@ -526,8 +560,9 @@
   function openWardrobe() {
     if (changing) return;
     zoom.fit();
-    shoesEl.classList.remove('twirl'); void shoesEl.offsetWidth; shoesEl.classList.add('twirl');
-    changeScene(function () {
+    shoesEl.classList.remove('dance'); void shoesEl.offsetWidth; shoesEl.classList.add('dance');
+    changing = true; // a few little steps first
+    wait(650).then(function () { changing = false; return changeScene(function () {
       drawWardrobe();
       drawPaints();
       bookEl.hidden = false;
@@ -536,8 +571,8 @@
         setTimeout(function () { setDoors('opening'); }, 750);
         setTimeout(function () { if (bookEl.classList.contains('doors-opening')) setDoors('open'); }, 750 + 900);
       }
-    }).then(function () {
-      shoesEl.classList.remove('twirl');
+    }); }).then(function () {
+      shoesEl.classList.remove('dance');
       document.getElementById('closeBook').focus({ preventScroll: true });
     });
   }
