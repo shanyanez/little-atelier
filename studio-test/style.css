@@ -326,6 +326,37 @@ body {
 .spot.on { background: var(--rose); border-color: var(--rose); color: #fff; box-shadow: inset 0 0 0 2px var(--rose), inset 0 0 0 3px rgba(255, 255, 255, .55); }
 .hint { margin: 0; text-align: center; font: italic 500 13px var(--serif); color: #9a7a88; }
 
+/* stage zoom: pinch, drag and wheel stay on the stage, the page stays still */
+.stage { touch-action: none; cursor: default; }
+.stage.zoomed { cursor: grab; }
+.stage.zoomed:active { cursor: grabbing; }
+.sign { transition: opacity .3s; }
+.stage.zoomed .sign { opacity: 0; }
+.zoom {
+  position: absolute;
+  right: 12px;
+  bottom: 28px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.zoom button {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid rgba(243, 222, 166, .7);
+  border-radius: 50%;
+  background: rgba(74, 47, 61, .72);
+  color: #fff8ef;
+  font: 400 22px/1 var(--sans);
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+.zoom button.fit { font: 500 9.5px var(--sans); letter-spacing: .08em; text-transform: uppercase; }
+.zoom button:disabled { opacity: .35; cursor: default; }
+
 /* undo, always within reach on the stage */
 .undo {
   position: absolute;
@@ -406,6 +437,7 @@ body {
   .swatch .art { width: 70px; height: 70px; }
   .prints { gap: 14px 6px; }
   .undo { bottom: 16px; left: 16px; }
+  .zoom { bottom: 16px; right: 16px; }
   .trims { height: auto; padding: 18px 12px; gap: 14px; }
 }
 
