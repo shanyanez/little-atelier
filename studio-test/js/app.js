@@ -101,8 +101,9 @@
   document.getElementById('zoomOut').addEventListener('click', function () { zoom.step(1 / 1.5); });
   document.getElementById('zoomFit').addEventListener('click', function () { zoom.fit(); });
 
+  var showtime = false;
   function drawRoom(wiggle) {
-    room.innerHTML = A.renderRoom(dress);
+    room.innerHTML = A.renderRoom(dress, showtime);
     zoom.apply();
     if (wiggle) room.querySelector('.dress').classList.add('settle');
   }
@@ -217,6 +218,77 @@
     drawRoom(true);
     drawOptions();
     drawUndo();
+  });
+
+  // ---------- curtain call ----------
+  var SCRAPBOOK_KEY = 'atelier.scrapbook.v1';
+  var stageEl = document.querySelector('.stage');
+  var finishBtn = document.getElementById('finish');
+  var bravo = document.getElementById('bravo');
+  var nameInput = document.getElementById('dressName');
+  var keepBtn = document.getElementById('keep');
+  var savedNote = document.getElementById('savedNote');
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var FIRST = ['Moonlit', 'Midnight', 'Swan\u2019s', 'Silver', 'Velvet', 'Little', 'First', 'Starlit', 'Rose', 'Lakeside'];
+  var SECOND = ['Waltz', 'Pas de Deux', 'Arabesque', 'Reverie', 'Serenade', 'Adagio', 'Pirouette', 'Curtsy', 'Encore', 'Nocturne'];
+  function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
+  function suggestName() {
+    var c = A.COLORS.filter(function (x) { return x.id === dress.colors.skirt; })[0];
+    return Math.random() < 0.4 && c ? c.name + ' ' + pick(SECOND) : pick(FIRST) + ' ' + pick(SECOND);
+  }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, calm ? 0 : ms); }); }
+
+  function curtainCall() {
+    finishBtn.disabled = true;
+    zoom.fit();
+    stageEl.classList.add('curtains-closed');
+    wait(1000).then(function () {
+      showtime = true;
+      drawRoom(false);
+      return wait(450);
+    }).then(function () {
+      stageEl.classList.remove('curtains-closed');
+      return wait(900);
+    }).then(function () {
+      var g = room.querySelector('.dress');
+      if (g && !calm) g.classList.add('twirl');
+      return wait(1900);
+    }).then(function () {
+      nameInput.value = suggestName();
+      document.getElementById('bravoDate').textContent = new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
+      keepBtn.disabled = false;
+      keepBtn.textContent = 'Add to scrapbook';
+      savedNote.hidden = true;
+      bravo.hidden = false;
+      requestAnimationFrame(function () { bravo.classList.add('open'); });
+    });
+  }
+
+  function closeBravo() {
+    bravo.classList.remove('open');
+    setTimeout(function () { bravo.hidden = true; }, calm ? 0 : 300);
+    showtime = false;
+    drawRoom(false);
+    finishBtn.disabled = false;
+  }
+
+  finishBtn.addEventListener('click', curtainCall);
+  document.getElementById('back').addEventListener('click', closeBravo);
+  document.getElementById('shuffleName').addEventListener('click', function () { nameInput.value = suggestName(); });
+  keepBtn.addEventListener('click', function () {
+    var book = [];
+    try { book = JSON.parse(localStorage.getItem(SCRAPBOOK_KEY)) || []; } catch (e) { /* empty */ }
+    book.push({
+      id: Date.now(),
+      name: nameInput.value.trim() || suggestName(),
+      date: new Date().toISOString(),
+      dress: JSON.parse(JSON.stringify(dress))
+    });
+    try { localStorage.setItem(SCRAPBOOK_KEY, JSON.stringify(book)); } catch (e) { /* private mode */ }
+    keepBtn.disabled = true;
+    keepBtn.textContent = 'In your scrapbook';
+    savedNote.hidden = false;
   });
 
   drawRoom(false);
