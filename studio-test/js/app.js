@@ -72,9 +72,11 @@
     } catch (e) { /* private mode */ }
   }
   // remember how the dress looked before each change, so Undo always works
+  var future = []; // changes taken back with Undo, ready for Redo
   function remember() {
     history.push(JSON.stringify(dress));
     if (history.length > 60) history.shift();
+    future = [];
   }
   function hasTrim(type, spot) {
     return dress.trims.some(function (t) { return t.type === type && t.spot === spot; });
@@ -211,15 +213,25 @@
   });
 
   var undoBtn = document.getElementById('undo');
-  function drawUndo() { undoBtn.disabled = !history.length; }
-  undoBtn.addEventListener('click', function () {
-    if (!history.length) return;
-    var prev = JSON.parse(history.pop());
-    Object.keys(prev).forEach(function (k) { dress[k] = prev[k]; });
+  var redoBtn = document.getElementById('redo');
+  function drawUndo() { undoBtn.disabled = !history.length; redoBtn.disabled = !future.length; }
+  function putOn(json) {
+    var d = JSON.parse(json);
+    Object.keys(d).forEach(function (k) { dress[k] = d[k]; });
     save();
     drawRoom(true);
     drawOptions();
     drawUndo();
+  }
+  undoBtn.addEventListener('click', function () {
+    if (!history.length) return;
+    future.push(JSON.stringify(dress));
+    putOn(history.pop());
+  });
+  redoBtn.addEventListener('click', function () {
+    if (!future.length) return;
+    history.push(JSON.stringify(dress));
+    putOn(future.pop());
   });
 
   // ---------- curtain call ----------
@@ -292,7 +304,7 @@
       nameInput.value = suggestName();
       document.getElementById('bravoDate').textContent = new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
       keepBtn.disabled = false;
-      keepBtn.textContent = 'Add to scrapbook';
+      keepBtn.textContent = 'Hang it in the wardrobe';
       savedNote.hidden = true;
       bravo.hidden = false;
       requestAnimationFrame(function () { bravo.classList.add('open'); });
@@ -360,16 +372,17 @@
     });
     writeBook(book);
     keepBtn.disabled = true;
-    keepBtn.textContent = 'In your scrapbook';
+    keepBtn.textContent = 'In your wardrobe';
     savedNote.hidden = false;
   });
 
-  // ---------- scrapbook ----------
+  // ---------- the wardrobe (saved dresses) ----------
   var bookEl = document.getElementById('book');
-  var pagesEl = document.getElementById('pages');
+  var railEl = document.getElementById('pages');
   var lookEl = document.getElementById('look');
-  var looking = null; // the scrapbook entry shown large
-  var TILTS = [-1.6, 1.1, -.6, 1.7, -1.2, .7];
+  var drapes = document.getElementById('drapes');
+  var looking = null; // the dress brought forward
+  var TILTS = [-3, 2, -1.5, 3, -2.5, 1.5];
 
   function readBook() {
     try { return JSON.parse(localStorage.getItem(SCRAPBOOK_KEY)) || []; } catch (e) { return []; }
@@ -380,70 +393,128 @@
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function longDate(iso) { return new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' }); }
   function shortDate(iso) { return new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }); }
+  var EMPTY_HANGER = '<svg viewBox="18 26 264 356" aria-hidden="true">' +
+    '<path d="M150,86 L150,64 C150,52 163,52 163,42 C163,31 147,30 145,39" fill="none" stroke="#9c7a3c" stroke-width="3.4" stroke-linecap="round"/>' +
+    '<path d="M102,104 Q126,86 150,85 Q174,86 198,104" fill="none" stroke="#c9a6ad" stroke-width="10" stroke-linecap="round"/>' +
+    '<path d="M102,103 Q126,85 150,84 Q174,85 198,103" fill="none" stroke="#f6e8ea" stroke-width="7" stroke-linecap="round"/></svg>';
 
-  function drawBook() {
+  function drawWardrobe() {
     var book = readBook();
-    document.getElementById('bookCount').textContent = book.length === 1 ? 'One dress' : book.length ? book.length + ' dresses' : '';
-    pagesEl.hidden = false;
+    document.getElementById('bookCount').textContent = book.length === 1 ? 'One dress' : book.length ? book.length + ' dresses' : 'Waiting for its first dress';
     lookEl.hidden = true;
-    if (!book.length) {
-      pagesEl.innerHTML = '<p class="empty">Your scrapbook is waiting for its first dress.' +
-        '<small>When a dress is finished, pull the gold tassel</small></p>';
-      return;
+    var empty = !book.length;
+    bookEl.classList.toggle('is-empty', empty);
+    if (empty) {
+      railEl.innerHTML = [0, 1, 2].map(function () { return '<span class="hanger empty-hanger"><span class="swing">' + EMPTY_HANGER + '</span></span>'; }).join('');
+      if (!bookEl.querySelector('.empty-note')) {
+        bookEl.querySelector('.inside').insertAdjacentHTML('beforeend', '<p class="empty-note">Your wardrobe is waiting for its first dress.' +
+          '<small>When a dress is finished, pull the gold tassel</small></p>');
+      }
+    } else {
+      var note = bookEl.querySelector('.empty-note');
+      if (note) note.remove();
+      var hint = bookEl.querySelector('.rail-hint');
+      if (!hint) { bookEl.querySelector('.inside').insertAdjacentHTML('beforeend', '<p class="rail-hint"></p>'); hint = bookEl.querySelector('.rail-hint'); }
+      hint.textContent = book.length > 1 ? '\u2039  slide along the rail  \u203a' : '';
+      // newest first
+      railEl.innerHTML = book.slice().reverse().map(function (e, i) {
+        return '<button class="hanger" data-id="' + e.id + '" aria-label="' + esc(e.name) + '"><span class="swing">' + A.renderHanging(e.dress) +
+          '<span class="label" style="--tilt:' + TILTS[i % TILTS.length] + 'deg"><span class="name">' + esc(e.name) + '</span><span class="when">' + shortDate(e.date) + '</span></span></span></button>';
+      }).join('');
     }
-    // newest first
-    pagesEl.innerHTML = book.slice().reverse().map(function (e, i) {
-      return '<button class="photo" data-id="' + e.id + '" style="--tilt:' + TILTS[i % TILTS.length] + 'deg">' +
-        '<span class="shot">' + A.renderDress(e.dress) + '</span>' +
-        '<span class="name">' + esc(e.name) + '</span><span class="when">' + shortDate(e.date) + '</span></button>';
-    }).join('');
+    railEl.scrollLeft = 0;
   }
+
+  // the dresses sway as the rail slides, then settle
+  var swayAngle = 0, swaySpeed = 0, lastLeft = 0, swaying = false;
+  function swayFrame() {
+    swaySpeed += -swayAngle * 0.06;
+    swaySpeed *= 0.9;
+    swayAngle += swaySpeed;
+    var items = railEl.querySelectorAll('.swing');
+    for (var i = 0; i < items.length; i++) {
+      items[i].style.transform = 'rotate(' + (swayAngle * (1 + (i % 3) * 0.18)).toFixed(2) + 'deg)';
+    }
+    if (Math.abs(swayAngle) > 0.02 || Math.abs(swaySpeed) > 0.02) requestAnimationFrame(swayFrame);
+    else { swaying = false; for (var j = 0; j < items.length; j++) items[j].style.transform = ''; }
+  }
+  railEl.addEventListener('scroll', function () {
+    var dx = railEl.scrollLeft - lastLeft;
+    lastLeft = railEl.scrollLeft;
+    if (calm) return;
+    swaySpeed = Math.max(-3, Math.min(3, swaySpeed + dx * 0.05));
+    if (!swaying) { swaying = true; requestAnimationFrame(swayFrame); }
+  }, { passive: true });
+  // a mouse wheel slides the rail too (laptop)
+  railEl.addEventListener('wheel', function (e) {
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { railEl.scrollLeft += e.deltaY; e.preventDefault(); }
+  }, { passive: false });
+  function nudge(dir) {
+    var w = railEl.querySelector('.hanger');
+    railEl.scrollBy({ left: dir * (w ? w.offsetWidth + 14 : 200) * 2, behavior: calm ? 'auto' : 'smooth' });
+  }
+  document.getElementById('railPrev').addEventListener('click', function () { nudge(-1); });
+  document.getElementById('railNext').addEventListener('click', function () { nudge(1); });
 
   function showLook(id) {
     looking = readBook().filter(function (e) { return String(e.id) === String(id); })[0];
     if (!looking) return;
-    document.getElementById('lookPhoto').innerHTML = '<span class="shot">' + A.renderDress(looking.dress) + '</span>';
+    document.getElementById('lookPhoto').innerHTML = A.renderHanging(looking.dress);
     document.getElementById('lookName').textContent = looking.name;
     document.getElementById('lookDate').textContent = longDate(looking.date);
     document.getElementById('removeRow').hidden = false;
     document.getElementById('confirmRow').hidden = true;
-    pagesEl.hidden = true;
     lookEl.hidden = false;
-    bookEl.scrollTop = 0;
+    document.getElementById('again').focus();
   }
+  function hideLook() { lookEl.hidden = true; looking = null; }
 
-  function openBook() {
+  // the velvet curtains close over everything, the scene changes, they open
+  var changing = false;
+  function changeScene(swap) {
+    if (changing) return Promise.resolve();
+    changing = true;
+    drapes.classList.add('closed');
+    return wait(950).then(function () {
+      swap();
+      return wait(250);
+    }).then(function () {
+      drapes.classList.remove('closed');
+      return wait(900);
+    }).then(function () { changing = false; });
+  }
+  function openWardrobe() {
     zoom.fit();
-    drawBook();
-    bookEl.hidden = false;
-    bookEl.scrollTop = 0;
-    requestAnimationFrame(function () { bookEl.classList.add('open'); });
-    document.getElementById('closeBook').focus();
+    changeScene(function () {
+      drawWardrobe();
+      bookEl.hidden = false;
+    }).then(function () { document.getElementById('closeBook').focus(); });
   }
-  function closeBook() {
-    bookEl.classList.remove('open');
-    setTimeout(function () { bookEl.hidden = true; }, calm ? 0 : 300);
+  function closeWardrobe(after) {
+    changeScene(function () {
+      hideLook();
+      bookEl.hidden = true;
+      if (after) after();
+    });
   }
 
-  document.getElementById('openBook').addEventListener('click', openBook);
-  document.getElementById('bravoBook').addEventListener('click', function () { closeBravo(); openBook(); });
-  document.getElementById('closeBook').addEventListener('click', closeBook);
-  pagesEl.addEventListener('click', function (e) {
-    var b = e.target.closest('.photo');
+  document.getElementById('openBook').addEventListener('click', openWardrobe);
+  document.getElementById('bravoBook').addEventListener('click', function () { closeBravo(); openWardrobe(); });
+  document.getElementById('closeBook').addEventListener('click', function () { closeWardrobe(); });
+  railEl.addEventListener('click', function (e) {
+    var b = e.target.closest('.hanger[data-id]');
     if (b) showLook(b.dataset.id);
   });
-  document.getElementById('backToBook').addEventListener('click', drawBook);
-  // put the saved dress back on the form (Undo can bring back the one before)
+  document.getElementById('backToBook').addEventListener('click', hideLook);
+  lookEl.addEventListener('click', function (e) { if (e.target === lookEl) hideLook(); });
+  // put the dress back on the form (Undo brings back the one before)
   document.getElementById('again').addEventListener('click', function () {
     if (!looking) return;
-    remember();
-    var copy = JSON.parse(JSON.stringify(looking.dress));
-    Object.keys(copy).forEach(function (k) { dress[k] = copy[k]; });
-    save();
-    closeBook();
-    drawRoom(true);
-    drawOptions();
-    drawUndo();
+    var chosenDress = JSON.stringify(looking.dress);
+    closeWardrobe(function () {
+      remember();
+      putOn(chosenDress);
+    });
   });
   document.getElementById('remove').addEventListener('click', function () {
     document.getElementById('removeRow').hidden = true;
@@ -455,13 +526,13 @@
   });
   document.getElementById('removeYes').addEventListener('click', function () {
     if (!looking) return;
-    writeBook(readBook().filter(function (e) { return String(e.id) !== String(looking.id); }));
-    looking = null;
-    drawBook();
+    var id = String(looking.id);
+    writeBook(readBook().filter(function (e) { return String(e.id) !== id; }));
+    drawWardrobe();
   });
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
-    if (!bookEl.hidden) { if (!lookEl.hidden) drawBook(); else closeBook(); }
+    if (!bookEl.hidden) { if (!lookEl.hidden) hideLook(); else closeWardrobe(); }
     else if (!bravo.hidden) closeBravo();
   });
 
