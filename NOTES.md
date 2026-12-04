@@ -114,6 +114,15 @@
   Undo moved to the right with a new Redo, above the zoom buttons; zoom out
   and Fit only show while zoomed, and the pull cord tucks away while zoomed.
   The Bravo card now says "Hang it in the wardrobe".
+- **Step 1j (doors, paints, cuter shoes)**: the wardrobe has real doors
+  with carved arched panels and glowing gold handles. She arrives with the
+  doors shut; they swing open as the curtains part. To leave, tap a door or
+  its "To the stage" tag: the doors swing shut, the curtains close and open
+  on the stage (no more "Back to the stage" button). Six paint pots on the
+  bottom shelf repaint the wardrobe (Ivory, Blush, Champagne, Lilac, Lake
+  Blue, Plum), remembered in `atelier.wardrobe.v1`. Cuter pointe shoes (little
+  satin bows, curly ribbons, a sparkle): the ribbons twirl on hover and when
+  tapped. The curtain-call tassel bounces on hover.
 - Tried other art styles (ink & cel, watercolor sketch) in a test page; Nez
   preferred the current look, so the test was removed.
 
