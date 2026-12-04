@@ -45,6 +45,11 @@
     Cherry Gloss, Peach Fizz, Butter, Mint Chip, Baby Blue, Lilac Dream,
     Pearl, Chrome, Midnight).
 
+- **Step 1c (fits every screen)**: the whole dress and title always show on
+  any phone, tablet or laptop; laptops and sideways tablets get the room on
+  the left and the vanity on the right; the page stays light even when a
+  browser's dark mode is on.
+
 ## Next
 1. Hear what Nez thinks of the new look and adjust.
 2. Different polish per part (bodice / sleeves / skirt).

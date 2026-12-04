@@ -4,6 +4,7 @@
 @font-face { font-family: "Fredoka"; src: url("fonts/fredoka-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 
 :root {
+  color-scheme: only light;
   --pink: #f78fbd;
   --hot: #e14f93;
   --deep: #a8326c;
@@ -30,7 +31,7 @@ body {
   flex-direction: column;
   height: 100%;
   height: 100dvh;
-  max-width: 560px;
+  max-width: 720px;
   margin: 0 auto;
   overflow: hidden;
 }
@@ -249,6 +250,31 @@ body {
 .bottle.on span { color: var(--hot); }
 .bottle.pop { animation: lift .4s cubic-bezier(.3, 1.6, .5, 1); }
 @keyframes lift { 0% { transform: translateY(0) scale(.9); } 100% { transform: translateY(-5px); } }
+
+/* laptops and tablets turned sideways: room on the left, vanity on the right */
+@media (min-width: 760px) and (min-aspect-ratio: 1/1) {
+  .app {
+    flex-direction: row;
+    max-width: 1240px;
+    padding: 18px;
+  }
+  .stage { border-radius: 30px; box-shadow: 0 10px 30px rgba(168, 50, 108, .25); }
+  .vanity {
+    width: 380px;
+    flex: 0 0 380px;
+    display: flex;
+    flex-direction: column;
+    margin: 0 0 0 16px;
+    border-radius: 30px;
+    padding: 16px;
+    box-shadow: 0 10px 30px rgba(168, 50, 108, .25), inset 0 2px 0 rgba(255, 255, 255, .9);
+  }
+  .tray { flex: 1 1 auto; height: auto; overflow-y: auto; overflow-x: hidden; }
+  .sheet { flex-wrap: wrap; align-content: center; padding: 18px; }
+  .polish { grid-template-columns: repeat(4, 1fr); gap: 14px 4px; }
+  .bottle svg { width: 40px; height: 66px; }
+  .bottle span { font-size: 12px; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .dress.settle, .tw, .flutter, .blob, .tab.on, .pop, .bottle.pop { animation: none; }

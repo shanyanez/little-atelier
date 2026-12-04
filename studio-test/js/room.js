@@ -1,5 +1,7 @@
 /*
- * The dream bedroom the dress form stands in. 390 x 520 box.
+ * The dream bedroom the dress form stands in. 390 x 520 box, plus 70 of
+ * headroom above for the title sign. The whole box is always shown (any
+ * screen shape); wall and floor carry on past its edges to fill the screen.
  * Wall 0–290, wainscot 290–330, checkerboard floor 330–520.
  * The dress form sits on the fluffy rug, centred at (195, 455).
  */
@@ -18,10 +20,10 @@
     // columns run toward a vanishing point above the room
     var top = 330, bot = H, vx = 195, vy = 120, s = '';
     var rows = [];
-    for (var i = 0; i <= 6; i++) rows.push(top + (bot - top) * Math.pow(i / 6, 1.35));
+    for (var i = 0; i <= 16; i++) rows.push(top + (bot - top) * Math.pow(i / 6, 1.35));
     function xAt(xb, y) { return vx + (xb - vx) * (y - vy) / (bot - vy); }
-    for (var r = 0; r < 6; r++) {
-      for (var c = -6; c < 7; c++) {
+    for (var r = 0; r < 16; r++) {
+      for (var c = -24; c < 25; c++) {
         var x0 = vx + c * 62 - 31, x1 = x0 + 62, y0 = rows[r], y1 = rows[r + 1];
         var fill = (r + c) % 2 === 0 ? '#ff9cc7' : '#fff3f8';
         s += '<path d="M' + xAt(x0, y0).toFixed(1) + ',' + y0.toFixed(1) + ' L' + xAt(x1, y0).toFixed(1) + ',' + y0.toFixed(1) +
@@ -29,7 +31,7 @@
       }
     }
     // glossy floor reflection
-    s += '<rect x="0" y="' + top + '" width="' + W + '" height="' + (bot - top) + '" fill="url(#rm_floorShine)"/>';
+    s += '<rect x="-800" y="' + top + '" width="' + (W + 1600) + '" height="' + (bot - top) + '" fill="url(#rm_floorShine)"/>';
     return s;
   }
 
@@ -109,15 +111,15 @@
 
   function wall() {
     var s = '';
-    s += '<rect width="' + W + '" height="300" fill="#fbc4dc"/>';
-    s += '<rect width="' + W + '" height="300" fill="url(#rm_paper)"/>';
+    s += '<rect x="-800" y="-900" width="' + (W + 1600) + '" height="1200" fill="#fbc4dc"/>';
+    s += '<rect x="-800" y="-900" width="' + (W + 1600) + '" height="1200" fill="url(#rm_paper)"/>';
     // soft spotlight behind the dress
     s += '<ellipse cx="195" cy="230" rx="175" ry="190" fill="url(#rm_spot)"/>';
     // wainscot
-    s += '<rect y="288" width="' + W + '" height="44" fill="#fff4f8"/>';
-    for (var x = 8; x < W; x += 16) s += '<rect x="' + x + '" y="294" width="1.5" height="38" fill="#f6cfe0"/>';
-    s += '<rect y="284" width="' + W + '" height="7" rx="3" fill="#ff9cc7"/>';
-    s += '<rect y="328" width="' + W + '" height="4" fill="#f2b6cf"/>';
+    s += '<rect x="-800" y="288" width="' + (W + 1600) + '" height="44" fill="#fff4f8"/>';
+    for (var x = -792; x < W + 800; x += 16) s += '<rect x="' + x + '" y="294" width="1.5" height="38" fill="#f6cfe0"/>';
+    s += '<rect x="-800" y="284" width="' + (W + 1600) + '" height="7" fill="#ff9cc7"/>';
+    s += '<rect x="-800" y="328" width="' + (W + 1600) + '" height="4" fill="#f2b6cf"/>';
     return s;
   }
 
@@ -152,7 +154,7 @@
 
   /* dressOpts: what to put on the form */
   function renderRoom(dressOpts) {
-    var s = '<svg class="room" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A pink bedroom with your dress on a dress form">';
+    var s = '<svg class="room" viewBox="0 -70 ' + W + ' ' + (H + 70) + '" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A pink bedroom with your dress on a dress form">';
     s += roomDefs() + wall() + windowArch() + mirror() + wallDecor() + floor() + pouf() + lavaLamp() + rug();
     // the dress form stands on the rug: its pedestal (y 400 in dress space) lands on y 458
     s += '<svg x="' + (195 - 150 * 0.94) + '" y="' + (458 - 400 * 0.94) + '" width="' + (300 * 0.94) + '" height="' + (420 * 0.94) + '" viewBox="0 0 300 420" overflow="visible">' +
